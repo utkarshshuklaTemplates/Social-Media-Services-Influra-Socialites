@@ -8,6 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
@@ -64,11 +65,11 @@
             --acc1: #c6ff00; --acc2: #00e5ff; --acc3: #7cff6b; --ink-acc: #d4ff3a; --on-acc: #041000; --shadow: rgba(0,0,0,0.6); --r: 4px;
         }
 
-        :root { --sidebar-w: 250px; --wa: linear-gradient(135deg, #34d399, #14b8a6); }
+        :root { --f-display: 'Clash Display', 'Unbounded', sans-serif; --f-body: 'Satoshi', 'Manrope', sans-serif; --ease: cubic-bezier(.2,.9,.2,1); --sidebar-w: 250px; --wa: linear-gradient(135deg, #34d399, #14b8a6); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
         body {
-            font-family: 'Manrope', sans-serif; color: var(--text); background: #0c0710; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+            font-family: var(--f-body); color: var(--text); background: #0c0710; overflow-x: clip; -webkit-font-smoothing: antialiased;
             transition: --text .9s, --muted .9s, --dim .9s, --glass .9s, --glass2 .9s, --border .9s, --line .9s,
                         --acc1 .9s, --acc2 .9s, --acc3 .9s, --ink-acc .9s, --on-acc .9s, --shadow .9s, --r .9s cubic-bezier(.7,0,.2,1);
         }
@@ -169,8 +170,8 @@
         .brand { display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
         .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; position: relative; }
         .brand-mark::before { content: ''; position: absolute; inset: 6px; transform: rotate(45deg); border-radius: calc(var(--r) / 3); background: linear-gradient(135deg, var(--acc1), var(--acc2), var(--acc3)); box-shadow: 0 6px 22px color-mix(in srgb, var(--acc2) 55%, transparent); }
-        .brand-mark span { position: relative; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: .78rem; color: var(--on-acc); }
-        .brand-name { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: .98rem; line-height: 1.15; }
+        .brand-mark span { position: relative; font-family: var(--f-display); font-weight: 900; font-size: .78rem; color: var(--on-acc); }
+        .brand-name { font-family: var(--f-display); font-weight: 700; font-size: .98rem; line-height: 1.15; }
         .brand-name small { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .64rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
         .nav-label { font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; padding: 12px 12px 6px; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: calc(var(--r) / 2); font-weight: 700; font-size: .93rem; color: var(--muted); border: 1px solid transparent; transition: color .25s, background .25s; position: relative; }
@@ -181,7 +182,7 @@
         .nav-item .tw { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 700; padding: 2px 7px; border-radius: 20px; border: 1px solid var(--line); color: var(--dim); }
         .world-chip { margin-top: auto; padding: 16px; border-radius: calc(var(--r) * .7); background: var(--glass2); border: 1px solid var(--border); }
         .world-chip .wl { font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
-        .world-chip .wn { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 1.15rem; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
+        .world-chip .wn { font-family: var(--f-display); font-weight: 900; font-size: 1.15rem; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
         .world-chip .wn::before { content: ''; width: 10px; height: 10px; transform: rotate(45deg); background: linear-gradient(135deg, var(--acc1), var(--acc2)); }
         .world-dots { display: flex; gap: 6px; margin-bottom: 14px; }
         .world-dots span { flex: 1; height: 4px; border-radius: 4px; background: var(--line); transition: background .5s; }
@@ -198,7 +199,7 @@
         /* TOPBAR */
         .topbar { position: sticky; top: 16px; z-index: 30; display: flex; align-items: center; gap: 14px; padding: 11px 12px 11px 20px; margin-bottom: 26px; border-radius: calc(var(--r) * .7); }
         .menu-btn { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--glass2); color: var(--text); font-size: 1.3rem; cursor: pointer; }
-        .tb-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: .92rem; }
+        .tb-title { font-family: var(--f-display); font-weight: 700; font-size: .92rem; }
         .tb-title span { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .68rem; color: var(--muted); margin-top: 3px; letter-spacing: .5px; }
         .tb-search { flex: 1; max-width: 360px; margin-left: auto; position: relative; }
         .tb-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
@@ -211,30 +212,123 @@
         .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
         .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-acc); margin-bottom: 10px; }
         .eyebrow::before { content: ''; width: 8px; height: 8px; transform: rotate(45deg); background: var(--acc2); box-shadow: 0 0 10px var(--acc2); }
-        .sec-title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1; letter-spacing: -1.5px; }
+        .sec-title { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: .95; letter-spacing: -0.035em; }
         .sec-title em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: 0; }
         .sec-sub { color: var(--muted); max-width: 440px; font-size: .95rem; line-height: 1.6; }
 
         /* =====================================================================
            WORLD 1 — HOLO HERO
            ===================================================================== */
-        .hero { min-height: calc(100vh - 140px); display: flex; flex-direction: column; justify-content: center; padding: 20px 0 40px; position: relative; }
-        .hero-tag { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 40px; background: var(--glass2); border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
-        .hero-tag b { color: var(--ink-acc); }
-        .hero-title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.8rem, 8.4vw, 8.2rem); line-height: .92; letter-spacing: -0.045em; max-width: 62%; }
-        .hero-title .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+        .hero { min-height: calc(100vh - 120px); display: grid; grid-template-rows: auto 1fr auto; gap: 28px; padding: 6px 0 34px; position: relative; }
+        .hero-meta { display: grid; grid-template-columns: .6fr 1fr 1fr 1fr; gap: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+            font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
+        .hero-meta b { color: var(--text); font-weight: 700; }
+        .hero-meta .hm-r { text-align: right; }
+        .hero-meta .hm-i { color: var(--ink-acc); font-weight: 700; }
+        .hero-title { align-self: center; font-family: var(--f-display); font-weight: 600; font-size: clamp(3.1rem, 10.2vw, 10.8rem); line-height: .88; letter-spacing: -0.055em; max-width: 72%; will-change: transform; }
+        .hero-title .hl { display: block; overflow: hidden; padding: .02em 0 .1em; }
+        .hero-title .hl-2 { padding-left: 1.1em; white-space: nowrap; }
+        .hero-title .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.025em; }
+        .hero-title .c { display: inline-block; transform: translateY(108%) rotate(7deg); transform-origin: 0 100%; transition: transform 1.15s var(--ease); }
+        body.intro .hero-title .c { transform: none; }
+        .rotator { display: inline-grid; vertical-align: top; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+        .rotator .rw { grid-area: 1 / 1; transform: translateY(110%); transition: transform .9s var(--ease); white-space: nowrap; }
+        .rotator .rw.on { transform: none; }
+        .rotator .rw.out { transform: translateY(-110%); }
+        .hero-pill { display: inline-grid; place-items: center; width: .82em; height: .5em; border-radius: 1em; vertical-align: .14em; margin-left: .12em;
+            background: linear-gradient(120deg, var(--acc1), var(--acc2), var(--acc3)); color: var(--on-acc); font-size: .9em; transform: scale(0); transition: transform 1s var(--ease) .9s; }
+        .hero-pill i { font-size: .32em; }
+        body.intro .hero-pill { transform: none; }
         .holo-text { background: linear-gradient(100deg, #ff7ac8, #9b8cff 25%, #4fd1ff 45%, #6ff5c7 60%, #ffd86b 78%, #ff7ac8); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holoShift 6s linear infinite; }
         @keyframes holoShift { to { background-position: 200% 0; } }
-        .hero-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 520px; margin: 26px 0 32px; }
+        .hero-foot { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 30px; align-items: end; }
+        .hero-sub { color: var(--muted); font-size: 1.06rem; line-height: 1.7; max-width: 470px; }
+        .hero-sub strong { color: var(--text); }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .hero-scroll { position: absolute; bottom: 0; left: 0; display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 3px; color: var(--dim); text-transform: uppercase; }
-        .hero-scroll i { display: block; width: 46px; height: 1px; background: var(--dim); position: relative; overflow: hidden; }
-        .hero-scroll i::after { content: ''; position: absolute; inset: 0; background: var(--acc2); animation: scrollLine 1.8s ease-in-out infinite; }
-        @keyframes scrollLine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+        body.intro .fade-up { opacity: 1; transform: none; }
+        .hero-scroll { position: relative; width: 112px; height: 112px; margin-right: 70px; display: grid; place-items: center; color: var(--text); }
+        .hero-scroll svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spinSlow 14s linear infinite; }
+        .hero-scroll text { font-family: 'JetBrains Mono', monospace; font-size: 8.6px; letter-spacing: 2.6px; fill: var(--muted); text-transform: uppercase; }
+        .hero-scroll .hs-core { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--glass2); font-size: 1.2rem; transition: background .3s, color .3s; }
+        .hero-scroll:hover .hs-core { background: var(--text); color: var(--glass2); }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
 
-        .overview-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; }
+        /* PRELOADER */
+        .preloader { position: fixed; inset: 0; z-index: 500; background: #0d0a16; color: #f4f1ff; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 32px;
+            clip-path: inset(0 0 0 0); transition: clip-path 1.1s cubic-bezier(.76,0,.24,1); }
+        .preloader.done { clip-path: inset(0 0 100% 0); }
+        .pl-row { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: #9a94b8; }
+        .pl-word { align-self: center; justify-self: center; display: flex; font-family: var(--f-display); font-weight: 600; font-size: clamp(3.4rem, 15vw, 13rem); letter-spacing: -0.05em; line-height: .9; overflow: hidden; padding-bottom: .08em; }
+        .pl-word span { display: inline-block; transform: translateY(105%); animation: plIn 1s var(--ease) forwards; }
+        .pl-word span.s { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; background: linear-gradient(100deg, #ff7ac8, #9b8cff, #4fd1ff, #6ff5c7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        @keyframes plIn { to { transform: none; } }
+        .pl-count { font-family: var(--f-display); font-weight: 500; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -0.04em; color: #f4f1ff; line-height: 1; }
+        .pl-bar { flex: 1; height: 1px; background: rgba(255,255,255,.15); margin: 0 24px; align-self: center; position: relative; overflow: hidden; }
+        .pl-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #a78bfa, #f472b6, #67e8f9); }
+        .pl-foot { display: flex; align-items: flex-end; }
+        html.is-loading, html.is-loading body { overflow: hidden; }
+
+        /* BENTO */
+        .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+        .b-services { grid-column: 1 / 8; grid-row: 1 / 3; padding: 28px 28px 14px; display: flex; flex-direction: column; }
+        .chart-card { grid-column: 8 / 13; }
+        .bento .kpis { grid-column: 8 / 13; }
+        .b-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .b-idx { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--dim); letter-spacing: 1px; }
+        .svc-list { list-style: none; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .svc-list li { border-bottom: 1px solid var(--line); }
+        .svc-list li:last-child { border-bottom: none; }
+        .svc-list a { position: relative; display: grid; grid-template-columns: 44px 1fr auto 28px; align-items: center; gap: 12px; padding: 14px 6px; overflow: hidden; }
+        .svc-list a::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--acc1) 16%, transparent), color-mix(in srgb, var(--acc2) 10%, transparent)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); border-radius: calc(var(--r) / 3); }
+        .svc-list a:hover::before, .svc-list a:focus-visible::before { transform: scaleX(1); }
+        .svc-list a > * { position: relative; }
+        .sl-n { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--dim); }
+        .sl-name { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.5rem, 3.1vw, 2.7rem); letter-spacing: -0.04em; line-height: 1; transition: transform .5s var(--ease); }
+        .sl-name em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: -0.01em; color: var(--ink-acc); }
+        .svc-list a:hover .sl-name { transform: translateX(10px); }
+        .sl-rate { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+        .sl-arr { font-size: 1.2rem; color: var(--ink-acc); transform: translate(-6px, 6px); opacity: 0; transition: all .4s var(--ease); }
+        .svc-list a:hover .sl-arr { transform: none; opacity: 1; }
+
+        /* HORIZONTAL "HOW IT WORKS" */
+        .hz { padding: 0; }
+        .hz-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding-top: 70px; overflow: hidden; }
+        .hz-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+        .hz-meter { display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--muted); }
+        .hz-meter #hz-num { color: var(--text); font-weight: 700; }
+        .hz-progress { width: 160px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+        .hz-progress i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+        .hz-track { display: flex; gap: 22px; will-change: transform; width: max-content; }
+        .hz-panel { width: min(44vw, 560px); min-height: 52vh; padding: 34px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; overflow: hidden; }
+        .hz-n { font-family: var(--f-display); font-weight: 600; font-size: clamp(4rem, 9vw, 8rem); line-height: .8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px var(--muted); opacity: .5; }
+        .hz-ico { width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.4rem; border-radius: calc(var(--r) / 2); background: var(--glass2); border: 1px solid var(--border); color: var(--ink-acc); margin-top: auto; }
+        .hz-panel h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -0.04em; line-height: 1; }
+        .hz-panel h3 em, .hz-cta h3 em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+        .hz-panel p { color: var(--muted); line-height: 1.65; max-width: 420px; }
+        .hz-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; border-bottom: 1.5px solid currentColor; align-self: flex-start; padding-bottom: 3px; transition: gap .3s var(--ease); }
+        .hz-link:hover { gap: 12px; }
+        .hz-cta { width: min(44vw, 560px); min-height: 52vh; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; border-radius: var(--r);
+            background: linear-gradient(140deg, var(--acc1), var(--acc2) 55%, var(--acc3)); color: #fff; box-shadow: 0 30px 70px var(--shadow); }
+        .hz-cta .hz-n { -webkit-text-stroke-color: rgba(255,255,255,.7); opacity: .8; }
+        .hz-cta h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.8rem); letter-spacing: -0.05em; line-height: .92; }
+        .hz-cta .btn-wa { align-self: flex-start; }
+
+        /* GHOST HEADINGS (scroll-linked) */
+        .sec-head { position: relative; isolation: isolate; }
+        .ghost-wrap { position: absolute; top: 50%; transform: translateY(-50%); left: -16px; right: -28px; overflow: hidden; pointer-events: none; z-index: -1; }
+        .ghost { white-space: nowrap; font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 17vw, 16rem); line-height: 1; letter-spacing: -0.05em; color: transparent;
+            -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 22%, transparent); will-change: transform; }
+        .zone > .sec-head, .zone > .stack, .zone > .marquee { position: relative; z-index: 1; }
+
+        /* SPOTLIGHT CARDS */
+        .spot { background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--acc2) 16%, transparent), transparent 60%); }
+        .spot::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px;
+            background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), var(--acc1), transparent 70%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
         .chart-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
-        .chart-card h3 { font-family: 'Unbounded', sans-serif; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
+        .chart-card h3 { font-family: var(--f-display); font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
         .chart-card h3 span { font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: var(--muted); font-weight: 500; }
         .bar-top { display: flex; justify-content: space-between; font-weight: 700; font-size: .86rem; margin-bottom: 7px; }
         .bar-top em { font-style: normal; font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: .78rem; }
@@ -247,13 +341,13 @@
         .kpi-top { display: flex; justify-content: space-between; align-items: center; }
         .kpi-ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: calc(var(--r) / 2.5); background: var(--glass2); border: 1px solid var(--border); font-size: 1.15rem; color: var(--ink-acc); }
         .kpi-idx { font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: var(--dim); }
-        .kpi-val { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.3rem); letter-spacing: -1px; line-height: 1; }
+        .kpi-val { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.3rem); letter-spacing: -1px; line-height: 1; }
         .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
 
         /* MARQUEE */
         .marquee { margin: 0 -28px 50px -16px; padding: 22px 0; overflow: hidden; transform: rotate(-3deg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-        .mq-row { display: flex; white-space: nowrap; will-change: transform; font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.12; letter-spacing: -2px; text-transform: uppercase; }
+        .mq-row { display: flex; white-space: nowrap; will-change: transform; font-family: var(--f-display); font-weight: 900; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.12; letter-spacing: -2px; text-transform: uppercase; }
         .mq-row span { padding-right: .45em; }
         .mq-row .out { color: transparent; -webkit-text-stroke: 1.5px var(--text); opacity: .55; }
         .mq-row .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
@@ -268,11 +362,11 @@
         .pkg { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; padding: 34px; overflow: hidden; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .25s ease; }
         .pkg-glow { position: absolute; width: 340px; height: 340px; border-radius: 50%; filter: blur(80px); opacity: .5; pointer-events: none; top: -120px; left: -80px; background: var(--c); }
         .pkg > div:not(.pkg-glow):not(.pkg-num) { position: relative; z-index: 1; }
-        .pkg-num { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 5.5rem; line-height: .8; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1.5px var(--muted); opacity: .45; position: absolute !important; right: 26px; top: 22px; z-index: 0 !important; }
+        .pkg-num { font-family: var(--f-display); font-weight: 900; font-size: 5.5rem; line-height: .8; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1.5px var(--muted); opacity: .45; position: absolute !important; right: 26px; top: 22px; z-index: 0 !important; }
         .pkg-badge { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; border-radius: 30px; border: 1px solid var(--c); color: var(--text); font-weight: 700; background: color-mix(in srgb, var(--c) 22%, var(--glass2)); margin-bottom: 18px; }
         .pkg-pop { background: linear-gradient(90deg, var(--acc1), var(--acc2)); color: #fff; border: none; margin-left: 6px; }
-        .pkg-name { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.35rem; margin-bottom: 8px; }
-        .pkg-price { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.6rem, 5vw, 4.2rem); letter-spacing: -2px; line-height: 1; }
+        .pkg-name { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; margin-bottom: 8px; }
+        .pkg-price { font-family: var(--f-display); font-weight: 900; font-size: clamp(2.6rem, 5vw, 4.2rem); letter-spacing: -2px; line-height: 1; }
         .pkg-price span { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
         .pkg-cpm { font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 700; color: var(--ink-acc); margin: 10px 0 16px; }
         .pkg-rule { font-size: .92rem; color: var(--text); opacity: .85; line-height: 1.6; margin-bottom: 22px; max-width: 420px; }
@@ -284,7 +378,7 @@
         .pkg-metrics li { padding: 14px; border-radius: calc(var(--r) / 2); background: var(--glass); border: 1px solid var(--line); }
         .pkg-metrics .ml { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
         .pkg-metrics .ml i { color: var(--ink-acc); font-size: .95rem; }
-        .pkg-metrics .mv { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.3rem; margin-top: 6px; }
+        .pkg-metrics .mv { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin-top: 6px; }
 
         /* =====================================================================
            WORLD 3 — CYBER HUD (rate card + calculator)
@@ -354,7 +448,7 @@
 
         .summary { padding: 22px; position: sticky; top: 104px; display: flex; flex-direction: column; gap: 16px; border-radius: calc(var(--r) * .8); background: var(--glass2); border: 1px solid var(--border); }
         .s-top { display: flex; justify-content: space-between; align-items: center; }
-        .s-top h4 { font-family: 'Unbounded', sans-serif; font-size: .95rem; }
+        .s-top h4 { font-family: var(--f-display); font-size: .95rem; }
         .count { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--ink-acc); color: var(--ink-acc); }
         .t-lbl { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
         .t-amt { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 4.4vw, 3.6rem); line-height: 1; color: var(--ink-acc); text-shadow: 0 0 24px color-mix(in srgb, var(--acc1) 35%, transparent); }
@@ -373,7 +467,7 @@
            CONTACT (back to holo)
            ===================================================================== */
         .contact { padding: 70px 40px; text-align: center; overflow: hidden; }
-        .contact h2 { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(2.4rem, 7vw, 6rem); line-height: .95; letter-spacing: -.045em; margin-bottom: 18px; }
+        .contact h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(2.4rem, 7vw, 6rem); line-height: .95; letter-spacing: -.045em; margin-bottom: 18px; }
         .contact h2 .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
         .contact p { color: var(--muted); margin-bottom: 28px; font-size: 1.05rem; }
         .contact-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 30px; font-size: .9rem; font-weight: 700; color: var(--muted); }
@@ -384,8 +478,13 @@
         /* MISC */
         .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 100; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--acc1), var(--acc2), var(--acc3)); }
         .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 58px; height: 58px; display: grid; place-items: center; font-size: 1.8rem; color: #04201a; background: var(--wa); border-radius: calc(var(--r) * .6); box-shadow: 0 12px 30px rgba(20,184,166,.5); }
-        .cursor { position: fixed; top: 0; left: 0; z-index: 200; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; border: 1.5px solid var(--acc2); border-radius: 4px; transition: width .25s, height .25s, margin .25s, background .25s; mix-blend-mode: normal; }
-        .cursor.big { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: color-mix(in srgb, var(--acc2) 15%, transparent); }
+        .cursor { position: fixed; top: 0; left: 0; z-index: 200; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+        .cursor.on { opacity: 1; }
+        .cur-dia { position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; border: 1.5px solid var(--acc2); border-radius: 4px; transition: width .35s var(--ease), height .35s var(--ease), left .35s var(--ease), top .35s var(--ease), background .3s, border-color .3s; }
+        .cursor.big .cur-dia { width: 54px; height: 54px; left: -27px; top: -27px; background: color-mix(in srgb, var(--acc2) 15%, transparent); }
+        .cursor.label .cur-dia { width: 84px; height: 84px; left: -42px; top: -42px; border-radius: 14px; background: color-mix(in srgb, var(--acc2) 88%, transparent); border-color: transparent; }
+        .cur-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); font-family: 'JetBrains Mono', monospace; font-size: .66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .25s, transform .35s var(--ease); }
+        .cursor.label .cur-label { opacity: 1; transform: translate(-50%, -50%); }
         @media (hover: none) { .cursor { display: none; } }
         .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .3s; }
 
@@ -396,9 +495,51 @@
         .split .w > span { display: inline-block; transform: translateY(110%) rotate(6deg); transition: transform 1s cubic-bezier(.2,.9,.2,1); }
         .split.in .w > span { transform: none; }
 
+        /* MICRO-INTERACTIONS */
+        .magnetic { transition: transform .45s var(--ease); }
+        .btn-acc:hover, .btn-wa:hover { transform: none; }
+        .roll { display: inline-block; overflow: hidden; vertical-align: top; height: 1.3em; line-height: 1.3em; }
+        .roll > span { display: block; transition: transform .55s var(--ease); }
+        .roll > span::after { content: attr(data-t); display: block; }
+        a:hover > .roll > span, button:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-1.3em); }
+        :focus-visible { outline: 2px solid var(--acc1); outline-offset: 3px; }
+        .skip { position: fixed; left: 16px; top: -60px; z-index: 600; padding: 10px 16px; border-radius: 10px; background: var(--text); color: var(--glass2); font-weight: 800; transition: top .3s; }
+        .skip:focus { top: 16px; }
+
+        /* MOBILE OVERLAY MENU */
+        .menu-overlay { position: fixed; inset: 0; z-index: 45; display: none; flex-direction: column; justify-content: space-between; padding: 110px 24px 34px;
+            background: var(--glass2); backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%);
+            clip-path: circle(0px at 38px 46px); transition: clip-path .85s cubic-bezier(.76,0,.24,1); }
+        body.menu-open { overflow: hidden; }
+        body.menu-open .menu-overlay { clip-path: circle(160% at 38px 46px); }
+        body.menu-open .topbar { z-index: 50; }
+        .mo-nav { display: flex; flex-direction: column; }
+        .mo-link { display: flex; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: clamp(2.2rem, 10vw, 3.8rem); letter-spacing: -0.045em; line-height: 1.05;
+            opacity: 0; transform: translateY(40px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+        .mo-link span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: 1px; color: var(--dim); }
+        .mo-link em { margin-left: auto; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.1rem; color: var(--ink-acc); letter-spacing: 0; }
+        body.menu-open .mo-link { opacity: 1; transform: none; }
+        .mo-foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; color: var(--muted); font-size: .85rem; font-weight: 700;
+            opacity: 0; transition: opacity .6s .5s; }
+        body.menu-open .mo-foot { opacity: 1; }
+
+        /* FOOTER WORDMARK */
+        .site-foot { margin-top: 60px; overflow: hidden; }
+        .wordmark { display: flex; justify-content: space-between; font-family: var(--f-display); font-weight: 700; font-size: clamp(4rem, 17.5vw, 19rem); line-height: .78; letter-spacing: -0.06em; overflow: hidden; padding-bottom: .04em; }
+        .wordmark span { display: inline-block; will-change: transform; }
+        .wordmark span.s { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; }
+        .sf-row { padding-right: 84px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 20px 0 6px; margin-top: 18px; border-top: 1px solid var(--line);
+            font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+        .to-top { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 30px; border: 1px solid var(--border); background: var(--glass2); color: var(--text); font-weight: 700; }
+
         /* RESPONSIVE */
         @media (max-width: 1180px) {
-            .overview-row { grid-template-columns: 1fr; }
+            .b-services { grid-column: 1 / -1; grid-row: auto; }
+            .chart-card { grid-column: 1 / 7; }
+            .bento .kpis { grid-column: 7 / 13; }
+            .hero-foot { grid-template-columns: 1fr auto; }
+            .hero-foot .hero-sub { grid-column: 1 / -1; }
+            .hero-title { font-size: clamp(3rem, 8.4vw, 8rem); }
             .pkg { grid-template-columns: 1fr; }
             .calc-layout { grid-template-columns: 1fr; }
             .summary { position: static; }
@@ -413,10 +554,35 @@
             .tb-search { display: none; }
             .topbar .btn-wa { margin-left: auto; }
             .stack-item { position: relative; top: 0; }
+            .sidebar { display: none; }
+            .menu-overlay { display: flex; }
+            .chart-card, .bento .kpis { grid-column: 1 / -1; }
+            .hero-meta { grid-template-columns: 1fr 1fr; }
+            .hero-meta .hm-r { text-align: left; }
+            .hero-title { max-width: 100%; }
+            .hz { height: auto !important; }
+            .hz-sticky { position: relative; height: auto; overflow: visible; padding-top: 30px; }
+            .hz-track { flex-direction: column; width: auto; transform: none !important; }
+            .hz-panel, .hz-cta { width: auto; min-height: 0; }
+            .hz-ico { margin-top: 0; }
+            .hz-meter { display: none; }
+            .mode-toggle { bottom: 16px; }
         }
         @media (max-width: 640px) {
-            .hero { min-height: 0; padding-top: 150px; }
-            .hero-title { max-width: 100%; }
+            .hero { min-height: 0; padding-top: 110px; gap: 22px; }
+            .hero-title { font-size: clamp(2.9rem, 15vw, 5rem); }
+            .hero-title .hl-2 { padding-left: .35em; }
+            .hero-foot { grid-template-columns: 1fr; }
+            .hero-scroll { display: none; }
+            .svc-list a { grid-template-columns: 30px 1fr auto; }
+            .sl-arr { display: none; }
+            .b-services { padding: 20px 18px 8px; }
+            .hz-panel, .hz-cta { padding: 24px; }
+            .preloader { padding: 22px 18px; }
+            .sf-row { flex-direction: column; align-items: flex-start; padding-right: 0; }
+            .menu-overlay { padding-bottom: 90px; }
+            .mode-toggle span { padding: 8px 10px; font-size: 0; gap: 0; }
+            .mode-toggle span i { font-size: 1.05rem; }
             .tb-title span { display: none; }
             .kpis { gap: 10px; }
             .kpi { padding: 16px; min-height: 120px; }
@@ -426,16 +592,19 @@
             .fields { grid-template-columns: 1fr; }
             .calc, .contact { padding: 22px; }
             .marquee { margin: 0 -14px 34px; }
+            .ghost-wrap { left: -14px; right: -14px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .iri, .lb, .floor, .holo-text { animation: none !important; }
-            .reveal, .split .w > span { opacity: 1; transform: none !important; filter: none; }
+            .reveal, .split .w > span, .hero-title .c, .fade-up, .mo-link { opacity: 1; transform: none !important; filter: none; }
+            .hero-scroll svg { animation: none; }
         }
     </style>
 </head>
 <body class="theme-holo mode-day">
     <script>
         // apply saved / system day-night mode before paint (no flash)
+        document.documentElement.classList.add('is-loading');
         (function () {
             let m = null;
             try { m = localStorage.getItem('influra-mode'); } catch (e) {}
@@ -445,6 +614,12 @@
         })();
     </script>
     <!-- 3 WORLDS -->
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="pl-row"><span>Influra Socialites</span><span>Growth Studio — Mumbai</span></div>
+        <div class="pl-word"><span style="animation-delay:.05s">I</span><span style="animation-delay:.1s">n</span><span style="animation-delay:.15s">f</span><span style="animation-delay:.2s">l</span><span style="animation-delay:.25s">u</span><span style="animation-delay:.3s">r</span><span class="s" style="animation-delay:.35s">a</span></div>
+        <div class="pl-foot"><span class="pl-count" id="pl-count">000</span><div class="pl-bar"><i id="pl-bar"></i></div><span class="pl-row" style="display:block">Loading 3 worlds</span></div>
+    </div>
     <div class="world w-holo"><div class="iri a"></div><div class="iri b"></div></div>
     <div class="world w-sunset"><div class="lb l1"></div><div class="lb l2"></div><div class="lb l3"></div></div>
     <div class="world w-cyber"><div class="sun"></div><div class="floor"></div><div class="scan"></div></div>
@@ -452,8 +627,8 @@
     <canvas id="gem-canvas"></canvas>
     <div class="progress" id="progress"></div>
     <div class="scrim" id="scrim"></div>
-    <div class="cursor" id="cursor"></div>
-    <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Toggle day / night mode">
+    <div class="cursor" id="cursor" aria-hidden="true"><i class="cur-dia"></i><span class="cur-label" id="cur-label"></span></div>
+    <button type="button" class="mode-toggle magnetic" id="mode-toggle" aria-label="Toggle day / night mode">
         <i class="knob"></i>
         <span class="s-day"><i class="ri-sun-line"></i> Day</span>
         <span class="s-night"><i class="ri-moon-clear-line"></i> Night</span>
@@ -467,11 +642,14 @@
                 <div class="brand-name">Influra Socialites<small>growth studio</small></div>
             </a>
             <div class="nav-label">// navigate</div>
+            <nav aria-label="Primary" style="display:contents">
             <a href="#overview" class="nav-item active" data-sec="overview"><i class="ri-shining-2-line"></i> Overview <span class="tw">HOLO</span></a>
+            <a href="#how" class="nav-item" data-sec="how"><i class="ri-route-line"></i> How it works <span class="tw">HOLO</span></a>
             <a href="#packages" class="nav-item" data-sec="packages"><i class="ri-stack-line"></i> Packages <span class="tw">SUNSET</span></a>
             <a href="#rates" class="nav-item" data-sec="rates"><i class="ri-terminal-box-line"></i> Rate Card <span class="tw">CYBER</span></a>
             <a href="#calculator" class="nav-item" data-sec="calculator"><i class="ri-equalizer-line"></i> Calculator <span class="tw">CYBER</span></a>
             <a href="#contact" class="nav-item" data-sec="contact"><i class="ri-send-plane-line"></i> Contact <span class="tw">HOLO</span></a>
+            </nav>
 
             <div class="world-chip">
                 <div class="wl">Current world</div>
@@ -481,10 +659,26 @@
             </div>
         </aside>
 
-        <main class="main">
+        <!-- MOBILE OVERLAY MENU -->
+        <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+            <nav class="mo-nav" aria-label="Mobile">
+                <a href="#overview" class="mo-link" style="transition-delay:.15s"><span>01</span>Overview<em>holo</em></a>
+                <a href="#how" class="mo-link" style="transition-delay:.2s"><span>02</span>How it works<em>holo</em></a>
+                <a href="#packages" class="mo-link" style="transition-delay:.25s"><span>03</span>Packages<em>sunset</em></a>
+                <a href="#rates" class="mo-link" style="transition-delay:.3s"><span>04</span>Rate Card<em>cyber</em></a>
+                <a href="#calculator" class="mo-link" style="transition-delay:.35s"><span>05</span>Calculator<em>cyber</em></a>
+                <a href="#contact" class="mo-link" style="transition-delay:.4s"><span>06</span>Contact<em>holo</em></a>
+            </nav>
+            <div class="mo-foot">
+                <a class="btn-wa wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Chat on WhatsApp</a>
+                <span>Mumbai, Maharashtra, India</span>
+            </div>
+        </div>
+
+        <main class="main" id="main" tabindex="-1">
             <!-- TOPBAR -->
             <div class="topbar glass">
-                <button class="menu-btn" id="menu-btn" aria-label="Open menu"><i class="ri-menu-3-line"></i></button>
+                <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay"><i class="ri-menu-3-line"></i></button>
                 <div class="tb-title">Influra Dashboard<span id="greet">—</span></div>
                 <div class="tb-search">
                     <i class="ri-search-line"></i>
@@ -495,24 +689,84 @@
 
             <!-- ================= WORLD 1: HOLO ================= -->
             <section class="zone" id="overview" data-theme="holo">
-                <div class="hero">
-                    <div class="hero-tag reveal"><b>◆</b> Instagram Reel Growth Studio</div>
-                    <h1 class="hero-title split">Grow <span class="serif holo-text">loud,</span> go viral with Influra.</h1>
-                    <p class="hero-sub reveal">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha WhatsApp par book karo.</p>
-                    <div class="hero-actions reveal">
-                        <a href="#packages" class="btn-acc"><i class="ri-rocket-2-line"></i> Explore Packages</a>
-                        <a href="#calculator" class="btn-line"><i class="ri-equalizer-line"></i> Build Budget</a>
+                <header class="hero" id="top">
+                    <div class="hero-meta fade-up">
+                        <span class="hm-i">(IS — 01)</span>
+                        <span>Instagram Reel<br><b>Growth Studio</b></span>
+                        <span>Mumbai, Maharashtra<br><b id="ist-clock">IST --:--</b></span>
+                        <span class="hm-r">3 packages · 6 services<br><b>from ₹5,000</b></span>
                     </div>
-                    <div class="hero-scroll"><i></i> scroll to travel worlds</div>
-                </div>
+                    <h1 class="hero-title" id="hero-title" aria-label="Grow loud, go viral with Influra.">
+                        <span class="hl" aria-hidden="true"><span class="ch">Grow</span> <span class="rotator" id="rotator"><span class="rw serif holo-text on">loud,</span><span class="rw serif holo-text">bold,</span><span class="rw serif holo-text">big,</span></span></span>
+                        <span class="hl hl-2" aria-hidden="true"><span class="ch">go viral</span><span class="hero-pill"><i class="ri-arrow-right-down-line"></i></span></span>
+                        <span class="hl" aria-hidden="true"><span class="ch">with</span> <span class="ch serif">Influra.</span></span>
+                    </h1>
+                    <div class="hero-foot">
+                        <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha <strong>WhatsApp</strong> par book karo.</p>
+                        <div class="hero-actions fade-up" style="transition-delay:.65s">
+                            <a href="#packages" class="btn-acc magnetic" data-cursor="Explore"><i class="ri-rocket-2-line"></i> Explore Packages</a>
+                            <a href="#calculator" class="btn-line magnetic" data-cursor="Build"><i class="ri-equalizer-line"></i> Build Budget</a>
+                        </div>
+                        <a href="#how" class="hero-scroll magnetic fade-up" style="transition-delay:.8s" aria-label="Scroll to how it works">
+                            <svg viewBox="0 0 112 112" aria-hidden="true"><defs><path id="circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                                <text><textPath href="#circ">scroll • travel 3 worlds • scroll • travel 3 worlds •</textPath></text></svg>
+                            <span class="hs-core"><i class="ri-arrow-down-line"></i></span>
+                        </a>
+                    </div>
+                </header>
 
-                <div class="overview-row">
-                    <div class="chart-card glass reveal">
+                <div class="bento">
+                    <div class="b-services glass spot reveal">
+                        <div class="b-head"><span class="eyebrow">What we deliver</span><span class="b-idx">(06 services)</span></div>
+                        <ul class="svc-list" id="svc-list"></ul>
+                    </div>
+                    <div class="chart-card glass spot reveal">
                         <h3>Views per Package <span>// live data</span></h3>
                         <div id="views-bars" style="display:flex; flex-direction:column; gap:16px;"></div>
                         <div class="chart-foot" id="best-value"></div>
                     </div>
                     <div class="kpis" id="kpis"></div>
+                </div>
+            </section>
+
+            <!-- ================= HOW IT WORKS (horizontal scroll) ================= -->
+            <section class="zone hz" id="how" data-theme="holo" aria-labelledby="how-title">
+                <div class="hz-sticky">
+                    <div class="hz-head">
+                        <div>
+                            <div class="eyebrow">How it works</div>
+                            <h2 class="sec-title split" id="how-title">Three steps <em>to viral.</em></h2>
+                        </div>
+                        <div class="hz-meter"><span id="hz-num">01</span><div class="hz-progress"><i id="hz-bar"></i></div><span>04</span></div>
+                    </div>
+                    <div class="hz-track" id="hz-track">
+                        <article class="hz-panel glass spot">
+                            <span class="hz-n">01</span>
+                            <div class="hz-ico"><i class="ri-stack-line"></i></div>
+                            <h3>Pick a <em>package</em></h3>
+                            <p>Starter, Growth ya Mega Scale — har package ke views, likes, shares, reposts aur saves clearly listed hain.</p>
+                            <a href="#packages" class="hz-link">View packages <i class="ri-arrow-right-up-line"></i></a>
+                        </article>
+                        <article class="hz-panel glass spot">
+                            <span class="hz-n">02</span>
+                            <div class="hz-ico"><i class="ri-equalizer-line"></i></div>
+                            <h3>Or build <em>your own</em></h3>
+                            <p>Budget Console me har service ki quantity set karo — slider, number ya +/− se. Total live update hota hai.</p>
+                            <a href="#calculator" class="hz-link">Open console <i class="ri-arrow-right-up-line"></i></a>
+                        </article>
+                        <article class="hz-panel glass spot">
+                            <span class="hz-n">03</span>
+                            <div class="hz-ico"><i class="ri-whatsapp-line"></i></div>
+                            <h3>Send on <em>WhatsApp</em></h3>
+                            <p>Ek click me poora budget summary WhatsApp par chala jaata hai — +91 97649 79543.</p>
+                            <a class="hz-link wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener">Start chat <i class="ri-arrow-right-up-line"></i></a>
+                        </article>
+                        <article class="hz-panel hz-cta">
+                            <span class="hz-n">04</span>
+                            <h3>Ready?<br><em>Let's grow.</em></h3>
+                            <a class="btn-wa magnetic wa-link" data-cursor="Chat" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Book on WhatsApp</a>
+                        </article>
+                    </div>
                 </div>
             </section>
 
@@ -523,6 +777,7 @@
                     <div class="mq-row" data-dir="-1" data-speed="0.42"></div>
                 </div>
                 <div class="sec-head">
+                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">PACKAGES — PACKAGES — PACKAGES</div></div>
                     <div>
                         <div class="eyebrow">One-time reel growth</div>
                         <h2 class="sec-title split">Growth <em>Packages</em></h2>
@@ -535,6 +790,7 @@
             <!-- ================= WORLD 3: CYBER ================= -->
             <section class="zone" id="rates" data-theme="cyber">
                 <div class="sec-head">
+                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">RATES — RATES — RATES</div></div>
                     <div>
                         <div class="eyebrow">All prices in INR</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Rate Card_">Rate Card_</span></h2>
@@ -542,7 +798,7 @@
                     <p class="sec-sub reveal">Har service ka clear per-unit rate. Jo chahiye alag se order karo.</p>
                 </div>
                 <div class="hud-line" id="hud-line"></div>
-                <div class="rate-panel glass reveal">
+                <div class="rate-panel glass spot reveal">
                     <div class="rate-scroll">
                         <table class="rate-table">
                             <thead><tr><th>Instagram Service</th><th>Unit / Delivery Basis</th><th>Engagement Type</th><th>Rate (INR)</th></tr></thead>
@@ -559,6 +815,7 @@
 
             <section class="zone" id="calculator" data-theme="cyber">
                 <div class="sec-head">
+                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">CONSOLE — CONSOLE — CONSOLE</div></div>
                     <div>
                         <div class="eyebrow">Custom campaign builder</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Budget Console_">Budget Console_</span></h2>
@@ -599,13 +856,21 @@
                         <a class="wa-link" data-msg="Hey Influra Socialites!" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> +91 97649 79543</a>
                         <span><i class="ri-map-pin-2-fill"></i> Mumbai, Maharashtra, India</span>
                     </div>
-                    <div class="copy">© <span id="year"></span> INFLURA SOCIALITES · ALL PRICES IN INR</div>
                 </div>
+                <footer class="site-foot" id="site-foot">
+                    <div class="wordmark" id="wordmark" aria-hidden="true"><span>I</span><span>N</span><span>F</span><span>L</span><span>U</span><span>R</span><span class="s">a</span></div>
+                    <div class="sf-row">
+                        <span>© <span id="year"></span> Influra Socialites</span>
+                        <span>All prices in INR</span>
+                        <span>Mumbai, Maharashtra, India</span>
+                        <a href="#top" class="to-top magnetic" data-cursor="Top">Back to top <i class="ri-arrow-up-line"></i></a>
+                    </div>
+                </footer>
             </section>
         </main>
     </div>
 
-    <a class="wa-float wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill"></i></a>
+    <a class="wa-float magnetic wa-link" data-cursor="Chat" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="ri-whatsapp-fill"></i></a>
 
     <script>
         // =================================================================
@@ -651,6 +916,51 @@
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         document.querySelectorAll('.wa-link').forEach(a => a.href = waUrl(a.dataset.msg || `Hey ${BRAND}!`));
+
+        // =================================================================
+        // PRELOADER → HERO INTRO
+        // =================================================================
+        const preloader = $('preloader');
+        const startIntro = () => document.body.classList.add('intro');
+        (function runLoader() {
+            const finish = () => { document.documentElement.classList.remove('is-loading'); };
+            if (reduceMotion) { preloader.remove(); finish(); startIntro(); return; }
+            const t0 = performance.now(), dur = 1700;
+            let loaded = document.readyState === 'complete';
+            addEventListener('load', () => loaded = true);
+            (function tick(now) {
+                const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+                $('pl-count').textContent = String(Math.round(e * 100)).padStart(3, '0');
+                $('pl-bar').style.transform = `scaleX(${e})`;
+                if (t < 1 || (!loaded && now - t0 < 3500)) return requestAnimationFrame(tick);
+                preloader.classList.add('done'); finish();
+                setTimeout(startIntro, 300);
+                setTimeout(() => preloader.remove(), 1300);
+            })(t0);
+        })();
+
+        // hero title → per-character spans
+        let ci = 0;
+        document.querySelectorAll('.hero-title .ch').forEach(el => {
+            const txt = el.textContent; el.textContent = '';
+            [...txt].forEach(ch => {
+                if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; }
+                const sp = document.createElement('span'); sp.className = 'c'; sp.textContent = ch;
+                sp.style.transitionDelay = (0.12 + ci++ * 0.035).toFixed(3) + 's';
+                el.appendChild(sp);
+            });
+        });
+        // rotating word
+        const rws = [...document.querySelectorAll('#rotator .rw')]; let ri = 0;
+        if (!reduceMotion) setInterval(() => {
+            if (document.hidden || !document.body.classList.contains('intro')) return;
+            const cur = rws[ri]; ri = (ri + 1) % rws.length; const nx = rws[ri];
+            cur.classList.remove('on'); cur.classList.add('out');
+            nx.style.transition = 'none'; nx.classList.remove('out'); nx.getBoundingClientRect(); nx.style.transition = ''; nx.classList.add('on');
+        }, 2600);
+        // live IST clock (Mumbai)
+        const tickClock = () => $('ist-clock').textContent = 'IST ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+        tickClock(); setInterval(tickClock, 15000);
         $('year').textContent = new Date().getFullYear();
         const hr = new Date().getHours();
         $('greet').textContent = (hr < 12 ? 'good morning' : hr < 17 ? 'good afternoon' : 'good evening') + ' — plan your next viral reel';
@@ -687,8 +997,10 @@
             { icon: 'ri-apps-2-line', num: SERVICES.length, fmt: v => Math.round(v), label: 'Services' },
             { icon: 'ri-discount-percent-line', num: Math.round(Math.max(...PACKAGES.map(p => 1 - p.price / rateValue(p.q))) * 100), fmt: v => Math.round(v) + '%', label: 'Max package saving' }
         ];
+        $('svc-list').innerHTML = SERVICES.map((s, i) => `<li><a href="#rates" data-cursor="Rates"><span class="sl-n">0${i + 1}</span><span class="sl-name">${i % 2 ? `<em>${s.label}</em>` : s.label}</span><span class="sl-rate">${formatINR(s.rate)} / ${formatNum(s.unit)}</span><i class="ri-arrow-right-up-line sl-arr"></i></a></li>`).join('');
+
         $('kpis').innerHTML = KPIS.map((k, i) => `
-            <div class="kpi glass reveal" data-kpi="${i}">
+            <div class="kpi glass spot reveal" data-kpi="${i}">
                 <div class="kpi-top"><span class="kpi-ico"><i class="${k.icon}"></i></span><span class="kpi-idx">0${i + 1}</span></div>
                 <div><div class="kpi-val">${k.fmt(k.num)}</div><div class="kpi-label">${k.label}</div></div>
             </div>`).join('');
@@ -894,11 +1206,41 @@
         // SIDEBAR + MOBILE DRAWER
         // =================================================================
         const navItems = document.querySelectorAll('.nav-item');
-        const closeNav = () => document.body.classList.remove('nav-open');
-        $('menu-btn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
-        $('scrim').addEventListener('click', closeNav);
-        navItems.forEach(n => n.addEventListener('click', closeNav));
-        addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+        const menuBtn = $('menu-btn'), overlay = $('menu-overlay');
+        function setMenu(open) {
+            document.body.classList.toggle('menu-open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            menuBtn.innerHTML = open ? '<i class="ri-close-line"></i>' : '<i class="ri-menu-3-line"></i>';
+            overlay.setAttribute('aria-hidden', !open);
+        }
+        menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+        overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+        // magnetic buttons
+        if (matchMedia('(hover: hover)').matches && !reduceMotion) document.querySelectorAll('.magnetic').forEach(el => {
+            el.addEventListener('mousemove', e => {
+                const r = el.getBoundingClientRect();
+                el.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .28).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .38).toFixed(1)}px)`;
+            });
+            el.addEventListener('mouseleave', () => el.style.transform = '');
+        });
+        // rolling button labels
+        document.querySelectorAll('.btn-acc, .btn-line, .btn-wa').forEach(b => {
+            const tn = [...b.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).pop();
+            if (!tn) return;
+            const t = tn.textContent.trim(), w = document.createElement('span');
+            w.className = 'roll'; w.innerHTML = `<span data-t="${t}">${t}</span>`;
+            tn.replaceWith(w);
+        });
+        // spotlight cards
+        document.addEventListener('pointermove', e => {
+            const el = e.target.closest && e.target.closest('.spot'); if (!el) return;
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
 
         // DAY / NIGHT toggle
         $('mode-toggle').addEventListener('click', () => {
@@ -912,6 +1254,12 @@
         const cursor = $('cursor');
         let cx = innerWidth / 2, cy = innerHeight / 2, ccx = cx, ccy = cy;
         addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; }, { passive: true });
+        const curDia = cursor.querySelector('.cur-dia'), curLabel = $('cur-label');
+        addEventListener('mousemove', () => cursor.classList.add('on'), { once: true });
+        document.addEventListener('mouseover', e => {
+            const el = e.target.closest && e.target.closest('[data-cursor]');
+            if (el) { curLabel.textContent = el.dataset.cursor; cursor.classList.add('label'); } else cursor.classList.remove('label');
+        });
         document.querySelectorAll('a, button, input, .pkg').forEach(el => {
             el.addEventListener('mouseenter', () => cursor.classList.add('big'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
@@ -1014,6 +1362,18 @@
         }
 
         const stackItems = Array.from(document.querySelectorAll('.stack-item'));
+        const heroTitle = $('hero-title'), hzSec = $('how'), hzTrack = $('hz-track'), hzBar = $('hz-bar'), hzNum = $('hz-num');
+        const hzNs = [...document.querySelectorAll('.hz-n')];
+        const ghosts = [...document.querySelectorAll('.ghost')];
+        const siteFoot = $('site-foot'), wmLetters = [...document.querySelectorAll('#wordmark span')];
+        let hzMax = 0;
+        function sizeHz() {
+            if (innerWidth < 900) { hzSec.style.height = ''; hzMax = 0; return; }
+            hzMax = Math.max(0, hzTrack.scrollWidth - hzTrack.parentElement.clientWidth);
+            hzSec.style.height = (innerHeight + hzMax) + 'px';
+        }
+        sizeHz(); addEventListener('resize', sizeHz);
+        document.fonts && document.fonts.ready.then(sizeHz);
         let sY = scrollY, lastY = sY, vel = 0, mx = 0, my = 0, smx = 0, smy = 0, mqOff = 0, lastSec = '';
         addEventListener('mousemove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
 
@@ -1046,7 +1406,10 @@
             // HERO GEM → travels with you as a scroll companion
             const mobile = W < 900;
             const k0 = clamp(sY / (H * .85), 0, 1), k = k0 * k0 * (3 - 2 * k0);
-            const x0 = mobile ? W * .72 : W * .76, y0 = mobile ? 150 : H * .44, s0 = mobile ? 62 : Math.min(W * .12, H * .22);
+            const tablet = !mobile && W < 1280;
+            const x0 = mobile ? W * .72 : tablet ? W * .87 : W * .84;
+            const y0 = mobile ? 150 : tablet ? H * .3 : H * .5;
+            const s0 = mobile ? 62 : tablet ? W * .07 : Math.min(W * .1, H * .2);
             const x1 = W - 52, y1 = H - 185, s1 = 17;
             const gx = x0 + (x1 - x0) * k + smx * 30 * (1 - k), gy = y0 + (y1 - y0) * k + smy * 30 * (1 - k), gs = s0 + (s1 - s0) * k;
             const ga = TIME * .6 + sY * .004 + vel * .02;
@@ -1072,6 +1435,32 @@
                 m.el.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-skew * m.dir).toFixed(2)}deg)`;
             });
 
+            // hero typography reacts to scroll
+            if (sY < H * 1.3) {
+                heroTitle.style.transform = `translate3d(0, ${(sY * .22).toFixed(1)}px, 0) skewY(${clamp(vel * .08, -4, 4).toFixed(2)}deg)`;
+                heroTitle.style.opacity = (1 - clamp(sY / (H * .95), 0, 1) * .75).toFixed(3);
+            }
+            // pinned horizontal section
+            if (!mobile && hzSec) {
+                const r = hzSec.getBoundingClientRect(), dist = hzSec.offsetHeight - H;
+                const hp = dist > 0 ? clamp(-r.top / dist, 0, 1) : 0;
+                hzTrack.style.transform = `translate3d(${(-hp * hzMax).toFixed(1)}px, 0, 0)`;
+                hzBar.style.transform = `scaleX(${hp.toFixed(4)})`;
+                hzNum.textContent = '0' + Math.min(4, 1 + Math.floor(hp * 3.999));
+                hzNs.forEach((n, i) => n.style.transform = `translateX(${((hp * 3 - i) * -40).toFixed(1)}px)`);
+            }
+            // giant ghost headings slide with scroll
+            ghosts.forEach(gh => {
+                const r = gh.parentElement.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < H) gh.style.transform = `translate3d(${((r.top - H * .5) * .5).toFixed(1)}px, 0, 0)`;
+            });
+            // footer wordmark rises letter by letter
+            const fr = siteFoot.getBoundingClientRect();
+            if (fr.top < H) {
+                const wp = clamp((H - fr.top) / (fr.height + H * .15), 0, 1);
+                wmLetters.forEach((l, i) => l.style.transform = `translateY(${((1 - wp) * (70 + i * 22)).toFixed(1)}%)`);
+            }
+
             // sticky stack — covered cards shrink + dim
             if (!mobile) stackItems.forEach((it, i) => {
                 const inner = it.firstElementChild, next = stackItems[i + 1];
@@ -1084,7 +1473,8 @@
 
             // cursor
             ccx += (cx - ccx) * .22; ccy += (cy - ccy) * .22;
-            cursor.style.transform = `translate(${ccx}px, ${ccy}px) rotate(${45 + sY * .1}deg)`;
+            cursor.style.transform = `translate(${ccx}px, ${ccy}px)`;
+            curDia.style.transform = `rotate(${45 + sY * .1}deg)`;
 
             requestAnimationFrame(frame);
         }
