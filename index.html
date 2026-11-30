@@ -362,6 +362,96 @@
         .cap h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 4px; }
         .cap p { color: var(--muted); font-size: .9rem; line-height: 1.55; }
 
+        /* INSTAGRAM HANDLE BITS */
+        .ig-link { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+        .ig-link i { color: var(--ink-acc); }
+        .ig-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .tb-ig { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: calc(var(--r) / 2); border: 1px solid var(--border); background: var(--glass2); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .78rem; white-space: nowrap; }
+        .tb-ig i { font-size: 1.1rem; color: var(--ink-acc); }
+        .tb-ig:hover { border-color: var(--acc2); }
+        a.f-chip:hover { border-color: var(--acc2); }
+
+        /* DRAGGABLE STICKERS (hero) */
+        .stickers { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+        .sticker { position: absolute; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; font-weight: 800; font-size: .95rem; white-space: nowrap;
+            background: var(--glass2); border: 2px solid #fff; color: var(--text); box-shadow: 0 14px 30px var(--shadow), inset 0 0 0 1px var(--border);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+            transition: box-shadow .25s, scale .25s; opacity: 0; animation: stickIn .9s var(--ease) forwards; animation-play-state: paused; }
+        body.intro .sticker { animation-play-state: running; }
+        @keyframes stickIn { from { opacity: 0; margin-top: 30px; } to { opacity: 1; margin-top: 0; } }
+        .sticker:hover { --sc: 1.06; }
+        .sticker.dragging { cursor: grabbing; --sc: 1.12; box-shadow: 0 26px 50px var(--shadow), inset 0 0 0 1px var(--border); z-index: 5; }
+        .sticker.holo { background: linear-gradient(120deg, #ffd1ec, #d9d2ff 30%, #c8f3ff 55%, #d6ffe9 75%, #fff3c4); color: #1a1530; }
+        .sticker.acc { background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #fff; }
+        .sticker.mono { font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+        .sticker.serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.35rem; padding: 6px 16px; }
+        .sticker-hint { position: absolute; right: 0; top: -2px; font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-acc); pointer-events: none; }
+
+        /* EXPLORE (profile grid + goal picker) */
+        .explore { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+        .pf { padding: 26px; }
+        .pf-head { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
+        .pf-ava { width: 92px; height: 92px; border-radius: 50%; padding: 3px; flex-shrink: 0; background: conic-gradient(from 210deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34); position: relative; }
+        .pf-ava img, .pf-ava .who-fb { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--glass2); background: linear-gradient(135deg, var(--acc1), var(--acc2)); }
+        .pf-ava .who-fb { display: none; place-items: center; font-family: var(--f-display); font-weight: 700; color: #fff; font-size: 1.4rem; }
+        .pf-ava.no-img .who-fb { display: grid; }
+        .pf-handle { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+        .pf-handle .vb { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(135deg, var(--acc1), var(--acc2)); color: #fff; font-size: .7rem; }
+        .pf-stats { display: flex; gap: 22px; margin-top: 10px; }
+        .pf-stats div { font-size: .82rem; color: var(--muted); }
+        .pf-stats b { display: block; font-family: var(--f-display); font-size: 1.25rem; color: var(--text); }
+        .pf-bio { line-height: 1.55; margin-bottom: 16px; }
+        .pf-bio b { font-family: var(--f-display); font-size: 1.05rem; }
+        .pf-bio span { color: var(--muted); }
+        .pf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+        .pf-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 11px; border-radius: 12px; font-weight: 800; font-size: .9rem; border: 1px solid var(--border); background: var(--glass2); }
+        .pf-btn.follow { background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #fff; border-color: transparent; }
+        .pf-btn:hover { filter: brightness(1.08); }
+        .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .tile { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff;
+            background: var(--bg, linear-gradient(135deg, #7c3aed, #db2777)); isolation: isolate; }
+        .tile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.35), transparent 60%); z-index: -1; transition: transform .6s var(--ease); }
+        .tile i.ti { position: absolute; top: 12px; left: 12px; font-size: 1.5rem; opacity: .95; transition: transform .5s var(--ease); }
+        .tile b { font-family: var(--f-display); font-weight: 600; font-size: clamp(.85rem, 1.25vw, 1.1rem); letter-spacing: -0.02em; line-height: 1.05; }
+        .tile small { font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: 1px; text-transform: uppercase; opacity: .85; margin-top: 3px; transform: translateY(8px); opacity: 0; transition: all .4s var(--ease); }
+        .tile:hover small, .tile:focus-visible small { transform: none; opacity: .9; }
+        .tile:hover i.ti { transform: scale(1.18) rotate(-8deg); }
+        .tile:hover::before { transform: scale(1.3); }
+
+        .goal { padding: 28px; position: sticky; top: 104px; }
+        .goal h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.2rem); letter-spacing: -0.045em; line-height: .98; margin-bottom: 8px; }
+        .goal h3 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+        .goal > p { color: var(--muted); margin-bottom: 20px; }
+        .goal-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .gopt { display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px; border-radius: 30px; border: 1.5px solid var(--border); background: var(--glass2); color: var(--text); font-weight: 800; font-size: .9rem; cursor: pointer; transition: all .3s var(--ease); }
+        .gopt i { color: var(--ink-acc); }
+        .gopt:hover { transform: translateY(-2px); border-color: var(--acc2); }
+        .gopt.on { background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: #fff; border-color: transparent; }
+        .gopt.on i { color: #fff; }
+        .g-result { border-radius: calc(var(--r) * .7); padding: 22px; background: var(--glass2); border: 1px solid var(--border); min-height: 190px; display: flex; flex-direction: column; gap: 12px; }
+        .g-result .gr-k { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-acc); }
+        .g-result h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1.1; }
+        .g-result p { line-height: 1.6; }
+        .g-result .gr-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .g-anim { animation: grIn .6s var(--ease); }
+        @keyframes grIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+        /* EXPLORATION TRACKER + TOAST */
+        .explored { margin: 2px 0 12px; }
+        .explored .ex-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+        .explored .ex-top b { color: var(--ink-acc); }
+        .ex-dias { display: flex; gap: 5px; }
+        .ex-dias i { flex: 1; height: 9px; transform: skewX(-20deg); border-radius: 2px; background: var(--line); transition: background .5s; }
+        .ex-dias i.on { background: linear-gradient(90deg, var(--acc1), var(--acc2)); }
+        .toast { position: fixed; left: 50%; bottom: 26px; z-index: 300; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px; border-radius: 18px;
+            background: var(--glass2); border: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 20px 50px var(--shadow); transition: transform .7s var(--ease); max-width: calc(100vw - 40px); }
+        .toast.show { transform: translate(-50%, 0); }
+        .toast .t-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; color: #fff; background: linear-gradient(135deg, var(--acc1), var(--acc2)); flex-shrink: 0; }
+        .toast b { display: block; font-family: var(--f-display); font-size: 1.05rem; }
+        .toast span { font-size: .86rem; color: var(--muted); }
+        .toast button { margin-left: 6px; background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+
         /* HORIZONTAL "HOW IT WORKS" */
         .hz { padding: 0; }
         .hz-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding-top: 70px; overflow: hidden; }
@@ -585,7 +675,7 @@
         body.menu-open .menu-overlay { clip-path: circle(160% at 38px 46px); }
         body.menu-open .topbar { z-index: 50; }
         .mo-nav { display: flex; flex-direction: column; }
-        .mo-link { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: clamp(1.8rem, 8.2vw, 3.2rem); letter-spacing: -0.045em; line-height: 1.05;
+        .mo-link { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: clamp(1.6rem, 7.4vw, 3rem); letter-spacing: -0.045em; line-height: 1.05;
             opacity: 0; transform: translateY(40px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
         .mo-link span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: 1px; color: var(--dim); }
         .mo-link em { margin-left: auto; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.1rem; color: var(--ink-acc); letter-spacing: 0; }
@@ -611,6 +701,8 @@
             .hero-foot { grid-template-columns: 1fr auto; }
             .hero-foot .hero-sub { grid-column: 1 / -1; }
             .hero-title { font-size: clamp(3rem, 8.4vw, 8rem); }
+            .sticker.hide-md, .sticker-hint { display: none; }
+            .tb-ig span { display: none; }
             .pkg { grid-template-columns: 1fr; }
             .calc-layout { grid-template-columns: 1fr; }
             .summary { position: static; }
@@ -632,6 +724,9 @@
             .hero-meta .hm-r { text-align: left; }
             .hero-title { max-width: 100%; }
             .founder { grid-template-columns: 1fr; }
+            .explore { grid-template-columns: 1fr; }
+            .goal { position: static; }
+            .tb-ig span { display: none; }
             .sv-card.feat, .sv-card.yt, .sv-card.br, .sv-card.tw { grid-column: 1 / -1; grid-row: auto; }
             .web-grid { grid-template-columns: 1fr; }
             .web-caps { grid-template-columns: 1fr 1fr; }
@@ -658,6 +753,15 @@
             .sf-row { flex-direction: column; align-items: flex-start; padding-right: 0; }
             .web-caps { grid-template-columns: 1fr; }
             .sv-card, .web-intro { padding: 22px; }
+            .sticker { font-size: .78rem; padding: 7px 11px; }
+            .sticker.serif { font-size: 1.05rem; }
+            .sticker.hide-sm, .sticker-hint { display: none; }
+            .sticker.st-go { right: auto !important; left: 0 !important; top: 14px !important; }
+            .sticker.st-handle { right: auto !important; left: 0 !important; top: 62px !important; }
+            .pf-head { gap: 14px; }
+            .pf-ava { width: 74px; height: 74px; }
+            .pf, .goal { padding: 20px; }
+            .tb-ig { display: none; }
             .menu-overlay { padding-bottom: 90px; }
             .mode-toggle span { padding: 8px 10px; font-size: 0; gap: 0; }
             .mode-toggle span i { font-size: 1.05rem; }
@@ -705,6 +809,7 @@
     <canvas id="gem-canvas"></canvas>
     <div class="progress" id="progress"></div>
     <div class="scrim" id="scrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico">◆</span><div><b id="toast-t">Explorer unlocked!</b><span id="toast-s">Poori site explore kar li 🎉</span></div><button type="button" id="toast-x" aria-label="Close">×</button></div>
     <div class="cursor" id="cursor" aria-hidden="true"><i class="cur-dia"></i><span class="cur-label" id="cur-label"></span></div>
     <button type="button" class="mode-toggle magnetic" id="mode-toggle" aria-label="Toggle day / night mode">
         <i class="knob"></i>
@@ -723,6 +828,7 @@
             <nav aria-label="Primary" style="display:contents">
             <a href="#overview" class="nav-item active" data-sec="overview"><i class="ri-shining-2-line"></i> Overview <span class="tw">HOLO</span></a>
             <a href="#founder" class="nav-item" data-sec="founder"><i class="ri-user-star-line"></i> Founder <span class="tw">HOLO</span></a>
+            <a href="#explore" class="nav-item" data-sec="explore"><i class="ri-compass-3-line"></i> Explore <span class="tw">HOLO</span></a>
             <a href="#how" class="nav-item" data-sec="how"><i class="ri-route-line"></i> How it works <span class="tw">HOLO</span></a>
             <a href="#packages" class="nav-item" data-sec="packages"><i class="ri-stack-line"></i> Packages <span class="tw">SUNSET</span></a>
             <a href="#services" class="nav-item" data-sec="services"><i class="ri-megaphone-line"></i> Branding &amp; Ads <span class="tw">SUNSET</span></a>
@@ -733,7 +839,8 @@
             </nav>
 
             <div class="world-chip">
-                <div class="who" id="who"><img src="cutout.png" alt="" loading="lazy"><span class="who-fb">US</span><div><b>Utkarsh Shukla</b><small>Social Media Strategist</small></div></div>
+                <div class="who" id="who"><img src="cutout.png" alt="" loading="lazy"><span class="who-fb">US</span><div><b>Utkarsh Shukla</b><a class="ig-link" style="font-size:.72rem" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener"><i class="ri-instagram-line"></i>@utkarshshukla____</a></div></div>
+                <div class="explored" aria-live="polite"><div class="ex-top"><span>Explored</span><b id="ex-count">0/0</b></div><div class="ex-dias" id="ex-dias"></div></div>
                 <div class="wl">Current world</div>
                 <div class="wn" id="world-name">Holo Chrome</div>
                 <div class="world-dots"><span class="on" data-w="holo"></span><span data-w="sunset"></span><span data-w="cyber"></span></div>
@@ -746,17 +853,18 @@
             <nav class="mo-nav" aria-label="Mobile">
                 <a href="#overview" class="mo-link" style="transition-delay:0.15s"><span>01</span>Overview<em>holo</em></a>
                 <a href="#founder" class="mo-link" style="transition-delay:0.19s"><span>02</span>Founder<em>holo</em></a>
-                <a href="#how" class="mo-link" style="transition-delay:0.23s"><span>03</span>How it works<em>holo</em></a>
-                <a href="#packages" class="mo-link" style="transition-delay:0.27s"><span>04</span>Packages<em>sunset</em></a>
-                <a href="#services" class="mo-link" style="transition-delay:0.31s"><span>05</span>Branding &amp; Ads<em>sunset</em></a>
-                <a href="#rates" class="mo-link" style="transition-delay:0.35s"><span>06</span>Rate Card<em>cyber</em></a>
-                <a href="#calculator" class="mo-link" style="transition-delay:0.39s"><span>07</span>Calculator<em>cyber</em></a>
-                <a href="#web" class="mo-link" style="transition-delay:0.43s"><span>08</span>Websites<em>cyber</em></a>
-                <a href="#contact" class="mo-link" style="transition-delay:0.47s"><span>09</span>Contact<em>holo</em></a>
+                <a href="#explore" class="mo-link" style="transition-delay:0.23s"><span>03</span>Explore<em>holo</em></a>
+                <a href="#how" class="mo-link" style="transition-delay:0.27s"><span>04</span>How it works<em>holo</em></a>
+                <a href="#packages" class="mo-link" style="transition-delay:0.31s"><span>05</span>Packages<em>sunset</em></a>
+                <a href="#services" class="mo-link" style="transition-delay:0.35s"><span>06</span>Branding &amp; Ads<em>sunset</em></a>
+                <a href="#rates" class="mo-link" style="transition-delay:0.39s"><span>07</span>Rate Card<em>cyber</em></a>
+                <a href="#calculator" class="mo-link" style="transition-delay:0.43s"><span>08</span>Calculator<em>cyber</em></a>
+                <a href="#web" class="mo-link" style="transition-delay:0.47s"><span>09</span>Websites<em>cyber</em></a>
+                <a href="#contact" class="mo-link" style="transition-delay:0.51s"><span>10</span>Contact<em>holo</em></a>
             </nav>
             <div class="mo-foot">
                 <a class="btn-wa wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Chat on WhatsApp</a>
-                <span>Mumbai, Maharashtra, India</span>
+                <a class="ig-link" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener"><i class="ri-instagram-line"></i> @utkarshshukla____</a>
             </div>
         </div>
 
@@ -769,12 +877,13 @@
                     <i class="ri-search-line"></i>
                     <input type="text" id="svc-search" placeholder="Search services — views, likes, followers…">
                 </div>
+                <a class="tb-ig" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" aria-label="Instagram @utkarshshukla____"><i class="ri-instagram-line"></i><span>@utkarshshukla____</span></a>
                 <a class="btn-wa wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Book</a>
             </div>
 
             <!-- ================= WORLD 1: HOLO ================= -->
             <section class="zone" id="overview" data-theme="holo">
-                <header class="hero" id="top">
+                <header class="hero" id="top" data-spin-zone>
                     <div class="hero-meta fade-up">
                         <span class="hm-i">(IS — 01)</span>
                         <span>Instagram Reel<br><b>Growth Studio</b></span>
@@ -786,6 +895,13 @@
                         <span class="hl hl-2" aria-hidden="true"><span class="ch">go viral</span><span class="hero-pill"><i class="ri-arrow-right-down-line"></i></span></span>
                         <span class="hl" aria-hidden="true"><span class="ch">with</span> <span class="ch serif">Influra.</span></span>
                     </h1>
+                    <div class="stickers" id="stickers" aria-hidden="true">
+                        <span class="sticker-hint" style="top:65%; right:1%">✦ drag the stickers</span>
+                        <span class="sticker acc st-go" style="right:3%; top:20%; --rot:-6deg; animation-delay:1.1s">#GoViral</span>
+                        <span class="sticker holo mono st-handle" style="right:13%; top:73%; --rot:5deg; animation-delay:1.25s"><i class="ri-instagram-line"></i> @utkarshshukla____</span>
+                        <span class="sticker serif hide-sm" style="right:1%; top:47%; --rot:8deg; animation-delay:1.4s">made in Mumbai</span>
+                        <span class="sticker mono hide-sm hide-md" style="right:23%; top:6%; --rot:-4deg; animation-delay:1.55s">₹5K → 100K views</span>
+                    </div>
                     <div class="hero-foot">
                         <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha <strong>WhatsApp</strong> par book karo. Saath me YouTube, X hashtags, meme-page ads aur complete websites bhi.</p>
                         <div class="hero-actions fade-up" style="transition-delay:.65s">
@@ -822,7 +938,7 @@
                         <img src="cutout.png" alt="Utkarsh Shukla — Social Media Strategist, Influra Socialites" loading="lazy" decoding="async" id="f-img">
                         <span class="f-fallback" aria-hidden="true">US</span>
                         <span class="f-chip c1"><i class="ri-map-pin-2-fill"></i> Mumbai, India</span>
-                        <span class="f-chip c2">@utkarshshukla____</span>
+                        <a class="f-chip c2" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" data-cursor="Follow"><i class="ri-instagram-line"></i> @utkarshshukla____</a>
                     </figure>
                     <div class="f-text">
                         <div class="eyebrow">Meet the strategist</div>
@@ -831,12 +947,50 @@
                         <p class="f-line reveal">Influra Socialites ke peeche ka chehra. Package choose karna ho ya custom campaign banana ho — seedha mujhse WhatsApp par baat karo.</p>
                         <div class="f-actions reveal">
                             <a class="btn-acc magnetic wa-link" data-cursor="Chat" data-msg="Hey Utkarsh! I want to grow my Instagram with Influra Socialites." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Talk to Utkarsh</a>
-                            <a href="#packages" class="btn-line magnetic" data-cursor="View"><i class="ri-stack-line"></i> See Packages</a>
+                            <a class="btn-line magnetic" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" data-cursor="Follow"><i class="ri-instagram-line"></i> Follow on Instagram</a>
                         </div>
                         <div class="f-meta reveal">
                             <a class="wa-link" data-msg="Hey Utkarsh!" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> +91 97649 79543</a>
                             <span><i class="ri-map-pin-2-fill"></i> Mumbai, Maharashtra</span>
-                            <span><i class="ri-instagram-line"></i> @utkarshshukla____</span>
+                            <a class="ig-link" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener"><i class="ri-instagram-line"></i> @utkarshshukla____</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= EXPLORE (profile grid + goal picker) ================= -->
+            <section class="zone" id="explore" data-theme="holo" aria-labelledby="explore-title">
+                <div class="sec-head">
+                    <div>
+                        <div class="eyebrow">Start exploring</div>
+                        <h2 class="sec-title split" id="explore-title">Tap. Pick. <em>Grow.</em></h2>
+                    </div>
+                    <p class="sec-sub reveal">Kisi bhi tile par tap karo aur seedha us service par pahuncho — ya apna goal chuno, hum bata denge kahan se shuru karna hai.</p>
+                </div>
+                <div class="explore">
+                    <div class="pf glass spot reveal">
+                        <div class="pf-head">
+                            <a class="pf-ava" id="pf-ava" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" aria-label="Open Instagram @utkarshshukla____"><img src="cutout.png" alt="Utkarsh Shukla" loading="lazy"><span class="who-fb">US</span></a>
+                            <div>
+                                <div class="pf-handle">@utkarshshukla____ <span class="vb">◆</span></div>
+                                <div class="pf-stats"><div><b>3</b>packages</div><div><b>16</b>services</div><div><b>3</b>worlds</div></div>
+                            </div>
+                        </div>
+                        <div class="pf-bio"><b>Utkarsh Shukla</b><br><span>Social Media Strategist · Influra Socialites · Mumbai</span></div>
+                        <div class="pf-btns">
+                            <a class="pf-btn follow" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" data-cursor="Follow"><i class="ri-instagram-line"></i> Follow</a>
+                            <a class="pf-btn wa-link" data-cursor="Chat" data-msg="Hey Utkarsh! I came from your website." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Message</a>
+                        </div>
+                        <nav class="pf-grid" aria-label="Explore the site"><a href="#packages" class="tile" style="--bg:linear-gradient(135deg,#f97316,#db2777)" data-cursor="Explore"><i class="ri-stack-line ti"></i><b>Growth Packages</b><small>from ₹5,000 →</small></a><a href="#rates" class="tile" style="--bg:linear-gradient(135deg,#16a34a,#0e7490)" data-cursor="Explore"><i class="ri-price-tag-3-line ti"></i><b>Rate Card</b><small>6 services →</small></a><a href="#calculator" class="tile" style="--bg:linear-gradient(135deg,#0f766e,#4d7c0f)" data-cursor="Explore"><i class="ri-equalizer-line ti"></i><b>Budget Console</b><small>build your mix →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#db2777,#9333ea)" data-cursor="Explore"><i class="ri-emotion-laugh-line ti"></i><b>Meme Page Ads</b><small>millions reach →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#dc2626,#ea580c)" data-cursor="Explore"><i class="ri-youtube-line ti"></i><b>YouTube</b><small>monetization →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#0f172a,#334155)" data-cursor="Explore"><i class="ri-hashtag ti"></i><b>X Hashtags</b><small>branding →</small></a><a href="#web" class="tile" style="--bg:linear-gradient(135deg,#2563eb,#7c3aed)" data-cursor="Explore"><i class="ri-code-box-line ti"></i><b>Websites</b><small>end-to-end →</small></a><a href="#founder" class="tile" style="--bg:linear-gradient(135deg,#7c3aed,#ec4899)" data-cursor="Explore"><i class="ri-user-star-line ti"></i><b>Founder</b><small>Utkarsh Shukla →</small></a><a href="#how" class="tile" style="--bg:linear-gradient(135deg,#0891b2,#7c3aed)" data-cursor="Explore"><i class="ri-route-line ti"></i><b>How it works</b><small>3 steps →</small></a></nav>
+                    </div>
+                    <div class="goal glass spot reveal">
+                        <h3>Kya grow karna <em>hai?</em></h3>
+                        <p>Apna goal chuno — instant suggestion milega.</p>
+                        <div class="goal-opts" role="group" aria-label="Choose your goal"><button type="button" class="gopt" data-goal="views"><i class="ri-eye-line"></i>Reel views & likes</button><button type="button" class="gopt" data-goal="custom"><i class="ri-equalizer-line"></i>Exact numbers</button><button type="button" class="gopt" data-goal="yt"><i class="ri-youtube-line"></i>YouTube channel</button><button type="button" class="gopt" data-goal="x"><i class="ri-hashtag"></i>X / Twitter trend</button><button type="button" class="gopt" data-goal="meme"><i class="ri-emotion-laugh-line"></i>Meme page ads</button><button type="button" class="gopt" data-goal="web"><i class="ri-code-box-line"></i>Website / HRMS / server</button></div>
+                        <div class="g-result" id="g-result" aria-live="polite">
+                            <span class="gr-k">◆ Waiting for your pick</span>
+                            <h4>Upar se ek goal choose karo.</h4>
+                            <p style="color:var(--muted)">Har goal ke liye sahi section aur WhatsApp par direct quote ka option yahan aayega.</p>
                         </div>
                     </div>
                 </div>
@@ -1045,6 +1199,7 @@
                     <a class="btn-acc wa-link" data-msg="Hey Influra Socialites! Let's connect." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Let's Connect</a>
                     <div class="contact-meta">
                         <a class="wa-link" data-msg="Hey Influra Socialites!" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> +91 97649 79543</a>
+                        <a class="ig-link" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener"><i class="ri-instagram-line"></i> @utkarshshukla____</a>
                         <span><i class="ri-map-pin-2-fill"></i> Mumbai, Maharashtra, India</span>
                     </div>
                 </div>
@@ -1052,7 +1207,7 @@
                     <div class="wordmark" id="wordmark" aria-hidden="true"><span>I</span><span>N</span><span>F</span><span>L</span><span>U</span><span>R</span><span class="s">a</span></div>
                     <div class="sf-row">
                         <span>© <span id="year"></span> Influra Socialites</span>
-                        <span>All prices in INR</span>
+                        <a class="ig-link" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener"><i class="ri-instagram-line"></i> @utkarshshukla____</a>
                         <span>Mumbai, Maharashtra, India</span>
                         <a href="#top" class="to-top magnetic" data-cursor="Top">Back to top <i class="ri-arrow-up-line"></i></a>
                     </div>
@@ -1293,6 +1448,68 @@
                 if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 450);
         });
+
+        // explore: avatar fallback
+        (() => { const av = $('pf-ava'), im = av.querySelector('img'); const fail = () => { av.classList.add('no-img'); im.remove(); }; im.addEventListener('error', fail); if (im.complete && !im.naturalWidth) fail(); })();
+
+        // explore: goal picker
+        const GOAL_MAP = {
+            views:  { k: 'Instagram', h: 'Growth Packages se shuru karo', p: 'Reel views, likes, shares, reposts aur saves — teen ready packages, ₹5,000 se.', to: '#packages', toL: 'See packages', wa: 'Hey Influra Socialites! I want more reel views & likes. Which package suits me?' },
+            custom: { k: 'Instagram', h: 'Budget Console use karo', p: 'Har service ki exact quantity set karo — total live dikhega aur ek click me WhatsApp par chala jayega.', to: '#calculator', toL: 'Open console', wa: 'Hey Influra Socialites! I want a custom Instagram plan.' },
+            yt:     { k: 'YouTube', h: 'YouTube Monetization support', p: 'Channel growth aur monetization ke liye plan — price requirement ke hisaab se.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want help with YouTube monetization for my channel.' },
+            x:      { k: 'X / Twitter', h: 'Hashtag branding campaign', p: 'Hashtag campaigns se aapke brand ki X (Twitter) par branding — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want a Twitter / X hashtag branding campaign.' },
+            meme:   { k: 'Advertising', h: 'Meme page ads', p: 'Millions of followers aur subscribers wale meme pages par aapka advertisement — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want to advertise on your meme pages.' },
+            web:    { k: 'Web & Tech', h: 'Website, end-to-end', p: 'Website development, backend, HRMS, server setup aur hosting — every single thing.', to: '#web', toL: 'View web services', wa: 'Hey Influra Socialites! I want to discuss a website project.' }
+        };
+        document.querySelectorAll('.gopt').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.gopt').forEach(x => x.classList.toggle('on', x === b));
+            const g = GOAL_MAP[b.dataset.goal], box = $('g-result');
+            box.classList.remove('g-anim'); void box.offsetWidth; box.classList.add('g-anim');
+            box.innerHTML = `<span class="gr-k">◆ ${g.k}</span><h4>${g.h}</h4><p>${g.p}</p>
+                <div class="gr-btns"><a href="${g.to}" class="btn-acc magnetic"><i class="ri-arrow-right-down-line"></i> ${g.toL}</a>
+                <a href="${waUrl(g.wa)}" target="_blank" rel="noopener" class="btn-wa"><i class="ri-whatsapp-fill"></i> Ask on WhatsApp</a></div>`;
+        }));
+
+        // hero: draggable stickers
+        (() => {
+            const zone = $('stickers');
+            zone.querySelectorAll('.sticker').forEach(st => {
+                let sx = 0, sy = 0, ox = 0, oy = 0, id = null;
+                st.addEventListener('pointerdown', e => {
+                    id = e.pointerId; st.setPointerCapture(id); st.classList.add('dragging');
+                    sx = e.clientX; sy = e.clientY;
+                    ox = parseFloat(st.style.getPropertyValue('--tx')) || 0; oy = parseFloat(st.style.getPropertyValue('--ty')) || 0;
+                    zone.querySelector('.sticker-hint') && (zone.querySelector('.sticker-hint').style.opacity = 0);
+                });
+                st.addEventListener('pointermove', e => {
+                    if (e.pointerId !== id) return;
+                    st.style.setProperty('--tx', (ox + e.clientX - sx) + 'px');
+                    st.style.setProperty('--ty', (oy + e.clientY - sy) + 'px');
+                    st.style.setProperty('--rot', ((e.clientX - sx) * .04).toFixed(1) + 'deg');
+                });
+                const end = () => { id = null; st.classList.remove('dragging'); };
+                st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+            });
+        })();
+
+        // exploration tracker
+        const EX_IDS = [...document.querySelectorAll('.zone')].map(z => z.id);
+        const visited = new Set();
+        $('ex-dias').innerHTML = EX_IDS.map(() => '<i></i>').join('');
+        let toastShown = false;
+        function markVisited(id) {
+            if (!id || visited.has(id)) return;
+            visited.add(id);
+            $('ex-count').textContent = `${visited.size}/${EX_IDS.length}`;
+            [...$('ex-dias').children].forEach((d, i) => d.classList.toggle('on', i < visited.size));
+            if (visited.size === EX_IDS.length && !toastShown) {
+                toastShown = true;
+                $('toast').classList.add('show');
+                setTimeout(() => $('toast').classList.remove('show'), 6500);
+            }
+        }
+        $('ex-count').textContent = `0/${EX_IDS.length}`;
+        $('toast-x').addEventListener('click', () => $('toast').classList.remove('show'));
 
         // web section: build terminal types once when visible
         const TERM = [['cmd', '$ influra build --website'], ['ok', '✓ website design & development'], ['ok', '✓ backend'], ['ok', '✓ HRMS'], ['ok', '✓ server setup'], ['ok', '✓ hosting'], ['ok', '✓ every single thing'], ['cmd', '→ live']];
@@ -1589,6 +1806,22 @@
             if (w === 'cyber') typeHud();
         }
 
+        // drag / swipe to spin the hero gem
+        const GEM = { x: 0, y: 0, r: 0, k: 0 }, spin = { ax: 0, ay: 0, vx: 0, vy: 0, down: false, lx: 0, ly: 0 };
+        const nearGem = (x, y) => GEM.k < .3 && Math.hypot(x - GEM.x, y - GEM.y) < GEM.r;
+        addEventListener('pointerdown', e => {
+            if (e.target.closest('a, button, input, .sticker')) return;
+            if (!nearGem(e.clientX, e.clientY)) return;
+            spin.down = true; spin.lx = e.clientX; spin.ly = e.clientY; spin.vx = spin.vy = 0;
+        });
+        addEventListener('pointermove', e => {
+            if (spin.down) { spin.vx = (e.clientX - spin.lx) * .012; spin.vy = (e.clientY - spin.ly) * .012; spin.lx = e.clientX; spin.ly = e.clientY; }
+            const over = nearGem(e.clientX, e.clientY) && !e.target.closest('a, button, input, .sticker');
+            if (over) { curLabel.textContent = spin.down ? 'Wheee' : 'Spin me'; cursor.classList.add('label'); }
+            else if (!e.target.closest('[data-cursor]')) cursor.classList.remove('label');
+        }, { passive: true });
+        addEventListener('pointerup', () => spin.down = false);
+
         const stackItems = Array.from(document.querySelectorAll('.stack-item'));
         const heroTitle = $('hero-title'), hzSec = $('how'), hzTrack = $('hz-track'), hzBar = $('hz-bar'), hzNum = $('hz-num');
         const hzNs = [...document.querySelectorAll('.hz-n')];
@@ -1615,7 +1848,7 @@
             const mid = H * .45;
             for (const z of zones) {
                 const r = z.getBoundingClientRect();
-                if (r.top <= mid && r.bottom > mid) { if (z.id !== lastSec || z.dataset.theme !== world) { lastSec = z.id; setWorld(z.dataset.theme, z.id); } break; }
+                if (r.top <= mid && r.bottom > mid) { if (z.id !== lastSec || z.dataset.theme !== world) { lastSec = z.id; setWorld(z.dataset.theme, z.id); markVisited(z.id); } break; }
             }
             for (const k in TW) TW[k] += ((k === world ? 1 : 0) - TW[k]) * .06;
             DAYW += ((document.body.classList.contains('mode-day') ? 1 : 0) - DAYW) * .08;
@@ -1640,8 +1873,11 @@
             const s0 = mobile ? 62 : tablet ? W * .07 : Math.min(W * .1, H * .2);
             const x1 = W - 52, y1 = H - 185, s1 = 17;
             const gx = x0 + (x1 - x0) * k + smx * 30 * (1 - k), gy = y0 + (y1 - y0) * k + smy * 30 * (1 - k), gs = s0 + (s1 - s0) * k;
-            const ga = TIME * .6 + sY * .004 + vel * .02;
-            drawDouble(gx, gy, gs, .35 + smy * .8 + Math.sin(TIME * .4) * .2, ga + smx * 1.2, Math.sin(TIME * .3) * .15, 1, 30 * (1 - k) + 8);
+            spin.vx *= spin.down ? 1 : .95; spin.vy *= spin.down ? 1 : .95;
+            spin.ay += spin.vx; spin.ax += spin.vy;
+            GEM.x = gx; GEM.y = gy; GEM.r = gs * 1.5; GEM.k = k;
+            const ga = TIME * .6 + sY * .004 + vel * .02 + spin.ay;
+            drawDouble(gx, gy, gs * (spin.down ? 1.06 : 1), .35 + smy * .8 + Math.sin(TIME * .4) * .2 + spin.ax, ga + smx * 1.2, Math.sin(TIME * .3) * .15, 1, 30 * (1 - k) + 8);
 
             // progress ring around companion gem
             const max = document.documentElement.scrollHeight - H, p = max > 0 ? clamp(sY / max, 0, 1) : 0;
