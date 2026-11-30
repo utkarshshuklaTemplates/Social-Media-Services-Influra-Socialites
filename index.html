@@ -34,33 +34,33 @@
 
         /* ---------- DAY palettes ---------- */
         body.mode-day.theme-holo {
-            --text: #14111d; --muted: #4a4560; --dim: #6e6886;
+            --text: #110e19; --muted: #3b364f; --dim: #5a5472;
             --glass: rgba(255,255,255,0.55); --glass2: rgba(255,255,255,0.78); --border: rgba(255,255,255,0.95); --line: rgba(22,18,31,0.12);
             --acc1: #7c3aed; --acc2: #db2777; --acc3: #0891b2; --ink-acc: #6d28d9; --on-acc: #ffffff; --shadow: rgba(90,60,160,0.18); --r: 28px;
         }
         body.mode-day.theme-sunset {
-            --text: #2a0f17; --muted: #6e3b35; --dim: #8f5c54;
-            --glass: rgba(255,250,246,0.62); --glass2: rgba(255,255,255,0.8); --border: rgba(255,255,255,0.95); --line: rgba(42,15,23,0.12);
+            --text: #240b13; --muted: #55281f; --dim: #74443b;
+            --glass: rgba(255,250,246,0.74); --glass2: rgba(255,255,255,0.86); --border: rgba(255,255,255,0.95); --line: rgba(42,15,23,0.12);
             --acc1: #ea580c; --acc2: #db2777; --acc3: #9333ea; --ink-acc: #c2410c; --on-acc: #ffffff; --shadow: rgba(160,60,40,0.18); --r: 34px;
         }
         body.mode-day.theme-cyber {
-            --text: #0b1a0e; --muted: #365240; --dim: #557060;
+            --text: #08150b; --muted: #2a4333; --dim: #435d4d;
             --glass: rgba(250,255,245,0.72); --glass2: rgba(255,255,255,0.88); --border: rgba(63,98,18,0.35); --line: rgba(11,26,14,0.13);
             --acc1: #4d7c0f; --acc2: #0e7490; --acc3: #15803d; --ink-acc: #3f6212; --on-acc: #ffffff; --shadow: rgba(30,60,20,0.15); --r: 4px;
         }
         /* ---------- NIGHT palettes ---------- */
         body.mode-night.theme-holo {
-            --text: #f4f1ff; --muted: #c3bddb; --dim: #9590b0;
+            --text: #f7f5ff; --muted: #d6d1ea; --dim: #aaa5c4;
             --glass: rgba(30,24,52,0.55); --glass2: rgba(44,36,74,0.7); --border: rgba(200,190,255,0.22); --line: rgba(220,210,255,0.13);
             --acc1: #a78bfa; --acc2: #f472b6; --acc3: #67e8f9; --ink-acc: #d8b4fe; --on-acc: #140f24; --shadow: rgba(0,0,0,0.5); --r: 28px;
         }
         body.mode-night.theme-sunset {
-            --text: #fff6ef; --muted: #f2cdbf; --dim: #c99c8c;
-            --glass: rgba(42,10,24,0.5); --glass2: rgba(62,16,34,0.62); --border: rgba(255,190,160,0.28); --line: rgba(255,220,200,0.15);
+            --text: #fff8f3; --muted: #f8dcd1; --dim: #d9ad9d;
+            --glass: rgba(36,8,20,0.66); --glass2: rgba(54,14,30,0.76); --border: rgba(255,190,160,0.28); --line: rgba(255,220,200,0.15);
             --acc1: #ff8a4c; --acc2: #ff4d8d; --acc3: #c084fc; --ink-acc: #ffb38a; --on-acc: #ffffff; --shadow: rgba(10,0,5,0.55); --r: 34px;
         }
         body.mode-night.theme-cyber {
-            --text: #edffe3; --muted: #a6c2aa; --dim: #7a9a82;
+            --text: #f1ffe9; --muted: #bfd9c3; --dim: #93b29b;
             --glass: rgba(6,16,10,0.72); --glass2: rgba(14,30,20,0.85); --border: rgba(198,255,0,0.32); --line: rgba(198,255,0,0.15);
             --acc1: #c6ff00; --acc2: #00e5ff; --acc3: #7cff6b; --ink-acc: #d4ff3a; --on-acc: #041000; --shadow: rgba(0,0,0,0.6); --r: 4px;
         }
@@ -173,7 +173,7 @@
         .brand-mark span { position: relative; font-family: var(--f-display); font-weight: 900; font-size: .78rem; color: var(--on-acc); }
         .brand-name { font-family: var(--f-display); font-weight: 700; font-size: .98rem; line-height: 1.15; }
         .brand-name small { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .64rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
-        .nav-label { font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; padding: 12px 12px 6px; }
+        .nav-label { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; padding: 12px 12px 6px; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: calc(var(--r) / 2); font-weight: 700; font-size: .93rem; color: var(--muted); border: 1px solid transparent; transition: color .25s, background .25s; position: relative; }
         .nav-item i { font-size: 1.2rem; }
         .nav-item:hover { color: var(--text); background: var(--glass); }
@@ -210,18 +210,18 @@
         /* SECTION HEAD */
         .zone { position: relative; padding: 30px 0 70px; }
         .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
-        .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-acc); margin-bottom: 10px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-acc); margin-bottom: 12px; padding: 6px 12px; border-radius: 30px; background: var(--glass2); border: 1px solid var(--border); }
         .eyebrow::before { content: ''; width: 8px; height: 8px; transform: rotate(45deg); background: var(--acc2); box-shadow: 0 0 10px var(--acc2); }
         .sec-title { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: .95; letter-spacing: -0.035em; }
         .sec-title em { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: 0; }
-        .sec-sub { color: var(--muted); max-width: 440px; font-size: .95rem; line-height: 1.6; }
+        .sec-sub { color: var(--text); max-width: 460px; font-size: .98rem; line-height: 1.65; padding: 14px 18px; border-radius: calc(var(--r) / 1.6); background: var(--glass2); border: 1px solid var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
         /* =====================================================================
            WORLD 1 — HOLO HERO
            ===================================================================== */
         .hero { min-height: calc(100vh - 120px); display: grid; grid-template-rows: auto 1fr auto; gap: 28px; padding: 6px 0 34px; position: relative; }
         .hero-meta { display: grid; grid-template-columns: .6fr 1fr 1fr 1fr; gap: 18px; padding-top: 16px; border-top: 1px solid var(--line);
-            font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
+            font-family: 'JetBrains Mono', monospace; font-size: .76rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
         .hero-meta b { color: var(--text); font-weight: 700; }
         .hero-meta .hm-r { text-align: right; }
         .hero-meta .hm-i { color: var(--ink-acc); font-weight: 700; }
@@ -242,7 +242,7 @@
         .holo-text { background: linear-gradient(100deg, #ff7ac8, #9b8cff 25%, #4fd1ff 45%, #6ff5c7 60%, #ffd86b 78%, #ff7ac8); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holoShift 6s linear infinite; }
         @keyframes holoShift { to { background-position: 200% 0; } }
         .hero-foot { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 30px; align-items: end; }
-        .hero-sub { color: var(--muted); font-size: 1.06rem; line-height: 1.7; max-width: 470px; }
+        .hero-sub { color: var(--text); font-size: 1.06rem; line-height: 1.7; max-width: 470px; }
         .hero-sub strong { color: var(--text); }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
@@ -291,6 +291,38 @@
         .sl-arr { font-size: 1.2rem; color: var(--ink-acc); transform: translate(-6px, 6px); opacity: 0; transition: all .4s var(--ease); }
         .svc-list a:hover .sl-arr { transform: none; opacity: 1; }
 
+        /* FOUNDER */
+        .founder { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+        .f-photo { position: relative; aspect-ratio: 4 / 5; max-height: 78vh; overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+            background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--acc2) 45%, transparent), transparent 70%),
+                        radial-gradient(70% 60% at 20% 10%, color-mix(in srgb, var(--acc3) 35%, transparent), transparent 70%), var(--glass); }
+        .f-photo .f-bgname { position: absolute; top: 6%; left: 0; right: 0; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: clamp(2.6rem, 6.2vw, 6rem); line-height: .85; letter-spacing: -0.06em;
+            color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text) 30%, transparent); pointer-events: none; }
+        .f-photo img { position: relative; width: 92%; height: auto; max-height: 96%; object-fit: contain; object-position: bottom; z-index: 1; will-change: transform;
+            filter: drop-shadow(0 24px 40px rgba(0,0,0,.3)); transition: opacity .6s; }
+        .f-photo .f-fallback { display: none; position: absolute; inset: 0; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 14vw, 11rem); letter-spacing: -0.06em; color: var(--text); z-index: 1; }
+        .f-photo.no-img .f-fallback { display: grid; }
+        .f-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 30px; background: var(--glass2); border: 1px solid var(--border);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-weight: 800; font-size: .82rem; box-shadow: 0 10px 30px var(--shadow); }
+        .f-chip.c1 { left: 18px; bottom: 22px; }
+        .f-chip.c2 { right: 18px; top: 22px; font-family: 'JetBrains Mono', monospace; font-size: .74rem; }
+        .f-chip i { color: var(--ink-acc); }
+        .f-name { font-family: var(--f-display); font-weight: 600; font-size: clamp(3rem, 7.4vw, 7.4rem); line-height: .88; letter-spacing: -0.055em; margin: 6px 0 18px; }
+        .f-name em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+        .f-role { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .85rem; letter-spacing: 2.5px; text-transform: uppercase;
+            padding: 10px 16px; border-radius: 30px; background: linear-gradient(120deg, var(--acc1), var(--acc2)); color: var(--on-acc); margin-bottom: 22px; }
+        .f-line { font-size: 1.12rem; line-height: 1.7; color: var(--text); max-width: 520px; margin-bottom: 26px; }
+        .f-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+        .f-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 700; color: var(--muted); font-size: .92rem; }
+        .f-meta span, .f-meta a { display: inline-flex; align-items: center; gap: 7px; }
+        .f-meta i { color: var(--ink-acc); }
+        .who { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .who img, .who .who-fb { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; background: linear-gradient(135deg, var(--acc1), var(--acc2)); border: 2px solid var(--border); flex-shrink: 0; }
+        .who .who-fb { display: none; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: .78rem; color: var(--on-acc); }
+        .who.no-img .who-fb { display: grid; }
+        .who b { display: block; font-size: .86rem; line-height: 1.2; }
+        .who small { font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
         /* HORIZONTAL "HOW IT WORKS" */
         .hz { padding: 0; }
         .hz-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding-top: 70px; overflow: hidden; }
@@ -315,11 +347,11 @@
         .hz-cta .btn-wa { align-self: flex-start; }
 
         /* GHOST HEADINGS (scroll-linked) */
-        .sec-head { position: relative; isolation: isolate; }
-        .ghost-wrap { position: absolute; top: 50%; transform: translateY(-50%); left: -16px; right: -28px; overflow: hidden; pointer-events: none; z-index: -1; }
+        .ghost-wrap { position: relative; margin: 0 -28px 6px -16px; overflow: hidden; pointer-events: none; }
         .ghost { white-space: nowrap; font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 17vw, 16rem); line-height: 1; letter-spacing: -0.05em; color: transparent;
-            -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 22%, transparent); will-change: transform; }
+            -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 16%, transparent); will-change: transform; font-size: clamp(3.6rem, 11vw, 10rem) !important; }
         .zone > .sec-head, .zone > .stack, .zone > .marquee { position: relative; z-index: 1; }
+        .ghost-wrap + .sec-head { margin-top: -2.4vw; }
 
         /* SPOTLIGHT CARDS */
         .spot { background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--acc2) 16%, transparent), transparent 60%); }
@@ -342,14 +374,14 @@
         .kpi-ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: calc(var(--r) / 2.5); background: var(--glass2); border: 1px solid var(--border); font-size: 1.15rem; color: var(--ink-acc); }
         .kpi-idx { font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: var(--dim); }
         .kpi-val { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.3rem); letter-spacing: -1px; line-height: 1; }
-        .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+        .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 600; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
 
         /* MARQUEE */
         .marquee { margin: 0 -28px 50px -16px; padding: 22px 0; overflow: hidden; transform: rotate(-3deg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
         .mq-row { display: flex; white-space: nowrap; will-change: transform; font-family: var(--f-display); font-weight: 900; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.12; letter-spacing: -2px; text-transform: uppercase; }
         .mq-row span { padding-right: .45em; }
-        .mq-row .out { color: transparent; -webkit-text-stroke: 1.5px var(--text); opacity: .55; }
+        .mq-row .out { color: transparent; -webkit-text-stroke: 1.5px var(--text); opacity: .7; }
         .mq-row .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
         .mq-row .dia { color: var(--acc1); transform: scale(.55); display: inline-block; }
 
@@ -376,7 +408,7 @@
         .pkg-calc:hover { color: var(--text); border-color: var(--c); }
         .pkg-metrics { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: center; }
         .pkg-metrics li { padding: 14px; border-radius: calc(var(--r) / 2); background: var(--glass); border: 1px solid var(--line); }
-        .pkg-metrics .ml { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .pkg-metrics .ml { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
         .pkg-metrics .ml i { color: var(--ink-acc); font-size: .95rem; }
         .pkg-metrics .mv { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; margin-top: 6px; }
 
@@ -397,7 +429,7 @@
         .rate-panel { padding: 10px; }
         .rate-scroll { overflow-x: auto; padding: 0 10px; }
         .rate-table { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0 8px; }
-        .rate-table th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .66rem; font-weight: 500; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; padding: 14px 16px 4px; }
+        .rate-table th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; padding: 14px 16px 4px; }
         .rate-table th:last-child { text-align: right; }
         .rate-table td { padding: 14px 16px; background: var(--glass2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); vertical-align: middle; transition: background .2s; }
         .rate-table td:first-child { border-left: 1px solid var(--line); border-radius: calc(var(--r)/2) 0 0 calc(var(--r)/2); }
@@ -560,6 +592,8 @@
             .hero-meta { grid-template-columns: 1fr 1fr; }
             .hero-meta .hm-r { text-align: left; }
             .hero-title { max-width: 100%; }
+            .founder { grid-template-columns: 1fr; }
+            .f-photo { max-height: none; }
             .hz { height: auto !important; }
             .hz-sticky { position: relative; height: auto; overflow: visible; padding-top: 30px; }
             .hz-track { flex-direction: column; width: auto; transform: none !important; }
@@ -644,6 +678,7 @@
             <div class="nav-label">// navigate</div>
             <nav aria-label="Primary" style="display:contents">
             <a href="#overview" class="nav-item active" data-sec="overview"><i class="ri-shining-2-line"></i> Overview <span class="tw">HOLO</span></a>
+            <a href="#founder" class="nav-item" data-sec="founder"><i class="ri-user-star-line"></i> Founder <span class="tw">HOLO</span></a>
             <a href="#how" class="nav-item" data-sec="how"><i class="ri-route-line"></i> How it works <span class="tw">HOLO</span></a>
             <a href="#packages" class="nav-item" data-sec="packages"><i class="ri-stack-line"></i> Packages <span class="tw">SUNSET</span></a>
             <a href="#rates" class="nav-item" data-sec="rates"><i class="ri-terminal-box-line"></i> Rate Card <span class="tw">CYBER</span></a>
@@ -652,6 +687,7 @@
             </nav>
 
             <div class="world-chip">
+                <div class="who" id="who"><img src="cutout.png" alt="" loading="lazy"><span class="who-fb">US</span><div><b>Utkarsh Shukla</b><small>Social Media Strategist</small></div></div>
                 <div class="wl">Current world</div>
                 <div class="wn" id="world-name">Holo Chrome</div>
                 <div class="world-dots"><span class="on" data-w="holo"></span><span data-w="sunset"></span><span data-w="cyber"></span></div>
@@ -662,12 +698,13 @@
         <!-- MOBILE OVERLAY MENU -->
         <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
             <nav class="mo-nav" aria-label="Mobile">
-                <a href="#overview" class="mo-link" style="transition-delay:.15s"><span>01</span>Overview<em>holo</em></a>
-                <a href="#how" class="mo-link" style="transition-delay:.2s"><span>02</span>How it works<em>holo</em></a>
-                <a href="#packages" class="mo-link" style="transition-delay:.25s"><span>03</span>Packages<em>sunset</em></a>
-                <a href="#rates" class="mo-link" style="transition-delay:.3s"><span>04</span>Rate Card<em>cyber</em></a>
-                <a href="#calculator" class="mo-link" style="transition-delay:.35s"><span>05</span>Calculator<em>cyber</em></a>
-                <a href="#contact" class="mo-link" style="transition-delay:.4s"><span>06</span>Contact<em>holo</em></a>
+                <a href="#overview" class="mo-link" style="transition-delay:0.15s"><span>01</span>Overview<em>holo</em></a>
+                <a href="#founder" class="mo-link" style="transition-delay:0.20s"><span>02</span>Founder<em>holo</em></a>
+                <a href="#how" class="mo-link" style="transition-delay:0.25s"><span>03</span>How it works<em>holo</em></a>
+                <a href="#packages" class="mo-link" style="transition-delay:0.30s"><span>04</span>Packages<em>sunset</em></a>
+                <a href="#rates" class="mo-link" style="transition-delay:0.35s"><span>05</span>Rate Card<em>cyber</em></a>
+                <a href="#calculator" class="mo-link" style="transition-delay:0.40s"><span>06</span>Calculator<em>cyber</em></a>
+                <a href="#contact" class="mo-link" style="transition-delay:0.45s"><span>07</span>Contact<em>holo</em></a>
             </nav>
             <div class="mo-foot">
                 <a class="btn-wa wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Chat on WhatsApp</a>
@@ -729,6 +766,34 @@
                 </div>
             </section>
 
+            <!-- ================= FOUNDER ================= -->
+            <section class="zone" id="founder" data-theme="holo" aria-labelledby="founder-title">
+                <div class="founder">
+                    <figure class="f-photo glass spot reveal" id="f-photo" data-cursor="Hi!">
+                        <span class="f-bgname" aria-hidden="true">UTKARSH</span>
+                        <img src="cutout.png" alt="Utkarsh Shukla — Social Media Strategist, Influra Socialites" loading="lazy" decoding="async" id="f-img">
+                        <span class="f-fallback" aria-hidden="true">US</span>
+                        <span class="f-chip c1"><i class="ri-map-pin-2-fill"></i> Mumbai, India</span>
+                        <span class="f-chip c2">@utkarshshukla____</span>
+                    </figure>
+                    <div class="f-text">
+                        <div class="eyebrow">Meet the strategist</div>
+                        <h2 class="f-name split" id="founder-title">Utkarsh <em>Shukla</em></h2>
+                        <div class="f-role reveal"><i class="ri-line-chart-line"></i> Social Media Strategist</div>
+                        <p class="f-line reveal">Influra Socialites ke peeche ka chehra. Package choose karna ho ya custom campaign banana ho — seedha mujhse WhatsApp par baat karo.</p>
+                        <div class="f-actions reveal">
+                            <a class="btn-acc magnetic wa-link" data-cursor="Chat" data-msg="Hey Utkarsh! I want to grow my Instagram with Influra Socialites." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Talk to Utkarsh</a>
+                            <a href="#packages" class="btn-line magnetic" data-cursor="View"><i class="ri-stack-line"></i> See Packages</a>
+                        </div>
+                        <div class="f-meta reveal">
+                            <a class="wa-link" data-msg="Hey Utkarsh!" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> +91 97649 79543</a>
+                            <span><i class="ri-map-pin-2-fill"></i> Mumbai, Maharashtra</span>
+                            <span><i class="ri-instagram-line"></i> @utkarshshukla____</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- ================= HOW IT WORKS (horizontal scroll) ================= -->
             <section class="zone hz" id="how" data-theme="holo" aria-labelledby="how-title">
                 <div class="hz-sticky">
@@ -776,8 +841,8 @@
                     <div class="mq-row" data-dir="1" data-speed="0.55"></div>
                     <div class="mq-row" data-dir="-1" data-speed="0.42"></div>
                 </div>
+                <div class="ghost-wrap" aria-hidden="true"><div class="ghost">PACKAGES — PACKAGES — PACKAGES</div></div>
                 <div class="sec-head">
-                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">PACKAGES — PACKAGES — PACKAGES</div></div>
                     <div>
                         <div class="eyebrow">One-time reel growth</div>
                         <h2 class="sec-title split">Growth <em>Packages</em></h2>
@@ -789,8 +854,8 @@
 
             <!-- ================= WORLD 3: CYBER ================= -->
             <section class="zone" id="rates" data-theme="cyber">
+                <div class="ghost-wrap" aria-hidden="true"><div class="ghost">RATES — RATES — RATES</div></div>
                 <div class="sec-head">
-                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">RATES — RATES — RATES</div></div>
                     <div>
                         <div class="eyebrow">All prices in INR</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Rate Card_">Rate Card_</span></h2>
@@ -814,8 +879,8 @@
             </section>
 
             <section class="zone" id="calculator" data-theme="cyber">
+                <div class="ghost-wrap" aria-hidden="true"><div class="ghost">CONSOLE — CONSOLE — CONSOLE</div></div>
                 <div class="sec-head">
-                    <div class="ghost-wrap" aria-hidden="true"><div class="ghost">CONSOLE — CONSOLE — CONSOLE</div></div>
                     <div>
                         <div class="eyebrow">Custom campaign builder</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Budget Console_">Budget Console_</span></h2>
@@ -851,6 +916,7 @@
                 <div class="contact glass reveal">
                     <h2 class="split">Ready to <span class="serif holo-text">go viral?</span></h2>
                     <p>Package choose karo ya custom plan banao — hum WhatsApp par available hain.</p>
+                    <div class="who" style="justify-content:center; margin-bottom:24px;"><img src="cutout.png" alt="" loading="lazy"><span class="who-fb">US</span><div style="text-align:left"><b>Utkarsh Shukla</b><small>Social Media Strategist</small></div></div>
                     <a class="btn-acc wa-link" data-msg="Hey Influra Socialites! Let's connect." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Let's Connect</a>
                     <div class="contact-meta">
                         <a class="wa-link" data-msg="Hey Influra Socialites!" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> +91 97649 79543</a>
@@ -916,6 +982,15 @@
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         document.querySelectorAll('.wa-link').forEach(a => a.href = waUrl(a.dataset.msg || `Hey ${BRAND}!`));
+
+        // photo fallbacks (if cutout.png is missing)
+        const fImg = $('f-img');
+        const markNoImg = () => $('f-photo').classList.add('no-img');
+        if (fImg) { fImg.addEventListener('error', () => { fImg.remove(); markNoImg(); }); if (fImg.complete && !fImg.naturalWidth) { fImg.remove(); markNoImg(); } }
+        document.querySelectorAll('.who img').forEach(im => {
+            const fail = () => { im.closest('.who').classList.add('no-img'); im.remove(); };
+            im.addEventListener('error', fail); if (im.complete && !im.naturalWidth) fail();
+        });
 
         // =================================================================
         // PRELOADER → HERO INTRO
@@ -1330,10 +1405,10 @@
         }
 
         // floating field gems
-        const field = Array.from({ length: innerWidth < 760 ? 6 : 12 }, () => {
+        const field = Array.from({ length: innerWidth < 760 ? 5 : 8 }, () => {
             const d = .15 + Math.random() * .85;
             const edge = innerWidth < 760;   // mobile: keep gems on the edges so text stays readable
-            return { x: edge ? (Math.random() < .5 ? Math.random() * .1 : .9 + Math.random() * .1) : Math.random(), y: Math.random(), d, size: 10 + d * 34, ax: Math.random() * 6, ay: Math.random() * 6, sp: (.2 + Math.random() * .5) * (Math.random() < .5 ? -1 : 1), ph: Math.random() * 6 };
+            return { x: edge ? (Math.random() < .5 ? Math.random() * .08 : .92 + Math.random() * .08) : (Math.random() < .35 ? .18 + Math.random() * .04 : .9 + Math.random() * .1), y: Math.random(), d, size: 10 + d * 34, ax: Math.random() * 6, ay: Math.random() * 6, sp: (.2 + Math.random() * .5) * (Math.random() < .5 ? -1 : 1), ph: Math.random() * 6 };
         });
 
         // marquee
@@ -1400,7 +1475,7 @@
                 let y = (f.y * range - sY * f.d * .55) % range; if (y < 0) y += range; y -= 60;
                 const x = f.x * W + Math.sin(TIME * .5 + f.ph) * 26 * f.d - smx * 70 * f.d;
                 const a = TIME * f.sp + sY * .002 * f.d;
-                drawDouble(x, y - smy * 50 * f.d, f.size * (1 + Math.min(.4, Math.abs(vel) * .006)), f.ax + a, f.ay + a * 1.3, a * .4, .16 + f.d * .3, 0);
+                drawDouble(x, y - smy * 50 * f.d, f.size * (1 + Math.min(.4, Math.abs(vel) * .006)), f.ax + a, f.ay + a * 1.3, a * .4, .1 + f.d * .2, 0);
             });
 
             // HERO GEM → travels with you as a scroll companion
@@ -1448,6 +1523,11 @@
                 hzBar.style.transform = `scaleX(${hp.toFixed(4)})`;
                 hzNum.textContent = '0' + Math.min(4, 1 + Math.floor(hp * 3.999));
                 hzNs.forEach((n, i) => n.style.transform = `translateX(${((hp * 3 - i) * -40).toFixed(1)}px)`);
+            }
+            // founder photo parallax
+            if (fImg && fImg.isConnected) {
+                const r = fImg.parentElement.getBoundingClientRect();
+                if (r.bottom > 0 && r.top < H) fImg.style.transform = `translate3d(${(smx * -14).toFixed(1)}px, ${((r.top + r.height / 2 - H / 2) * .08).toFixed(1)}px, 0) scale(1.04)`;
             }
             // giant ghost headings slide with scroll
             ghosts.forEach(gh => {
