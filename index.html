@@ -166,7 +166,7 @@
         .main { margin-left: calc(var(--sidebar-w) + 32px); padding: 16px 28px 60px 16px; min-width: 0; }
 
         /* SIDEBAR */
-        .sidebar { position: fixed; z-index: 40; top: 16px; left: 16px; bottom: 78px; width: var(--sidebar-w); padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; transition: transform .4s ease; }
+        .sidebar { overflow-y: auto; scrollbar-width: none; position: fixed; z-index: 40; top: 16px; left: 16px; bottom: 78px; width: var(--sidebar-w); padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; transition: transform .4s ease; }
         .brand { display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
         .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; position: relative; }
         .brand-mark::before { content: ''; position: absolute; inset: 6px; transform: rotate(45deg); border-radius: calc(var(--r) / 3); background: linear-gradient(135deg, var(--acc1), var(--acc2), var(--acc3)); box-shadow: 0 6px 22px color-mix(in srgb, var(--acc2) 55%, transparent); }
@@ -174,7 +174,7 @@
         .brand-name { font-family: var(--f-display); font-weight: 700; font-size: .98rem; line-height: 1.15; }
         .brand-name small { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .64rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
         .nav-label { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; padding: 12px 12px 6px; }
-        .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: calc(var(--r) / 2); font-weight: 700; font-size: .93rem; color: var(--muted); border: 1px solid transparent; transition: color .25s, background .25s; position: relative; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 9px 13px; border-radius: calc(var(--r) / 2); font-weight: 700; font-size: .93rem; color: var(--muted); border: 1px solid transparent; transition: color .25s, background .25s; position: relative; }
         .nav-item i { font-size: 1.2rem; }
         .nav-item:hover { color: var(--text); background: var(--glass); }
         .nav-item.active { color: var(--text); background: var(--glass2); border-color: var(--border); }
@@ -322,6 +322,45 @@
         .who.no-img .who-fb { display: grid; }
         .who b { display: block; font-size: .86rem; line-height: 1.2; }
         .who small { font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+        /* MORE SERVICES (marketing & branding) */
+        .svc-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+        .sv-card { padding: 28px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+        .sv-card.feat { grid-column: 1 / 7; grid-row: 1 / 3; justify-content: space-between; }
+        .sv-card.yt { grid-column: 7 / 13; }
+        .sv-card.br { grid-column: 7 / 10; }
+        .sv-card.tw { grid-column: 10 / 13; }
+        .sv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .sv-ico { width: 54px; height: 54px; display: grid; place-items: center; font-size: 1.55rem; border-radius: calc(var(--r) / 2); background: var(--glass2); border: 1px solid var(--border); color: var(--ink-acc); flex-shrink: 0; }
+        .sv-n { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700; color: var(--muted); }
+        .sv-card h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2.2rem); letter-spacing: -0.035em; line-height: 1.02; }
+        .sv-card h3 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+        .sv-card p { color: var(--text); opacity: .86; line-height: 1.6; }
+        .sv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sv-tags span { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border); background: var(--glass2); color: var(--text); }
+        .sv-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+        .sv-quote { font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-acc); }
+        .sv-big { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(3.6rem, 8vw, 7rem); line-height: .9; letter-spacing: -0.02em; }
+        .sv-big small { display: block; font-family: var(--f-display); font-style: normal; font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.35rem); letter-spacing: -0.02em; margin-top: 8px; color: var(--muted); }
+
+        /* WEB & TECH */
+        .web-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; margin-bottom: 18px; }
+        .web-intro { padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+        .web-intro h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.045em; line-height: .98; }
+        .web-intro h3 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+        .web-intro p { font-size: 1.05rem; line-height: 1.7; }
+        .term { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .term-bar { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--muted); }
+        .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .term-body { padding: 20px 22px; font-family: 'JetBrains Mono', monospace; font-size: .92rem; line-height: 2; color: var(--text); min-height: 280px; }
+        .term-body .ok { color: var(--ink-acc); font-weight: 700; }
+        .term-body .cmd { color: var(--muted); }
+        .term-body .caret::after { content: '█'; animation: caret 1s steps(1) infinite; color: var(--ink-acc); }
+        .web-caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .cap { padding: 22px; display: flex; gap: 14px; align-items: flex-start; }
+        .cap .sv-ico { width: 46px; height: 46px; font-size: 1.3rem; }
+        .cap h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 4px; }
+        .cap p { color: var(--muted); font-size: .9rem; line-height: 1.55; }
 
         /* HORIZONTAL "HOW IT WORKS" */
         .hz { padding: 0; }
@@ -546,7 +585,7 @@
         body.menu-open .menu-overlay { clip-path: circle(160% at 38px 46px); }
         body.menu-open .topbar { z-index: 50; }
         .mo-nav { display: flex; flex-direction: column; }
-        .mo-link { display: flex; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: clamp(2.2rem, 10vw, 3.8rem); letter-spacing: -0.045em; line-height: 1.05;
+        .mo-link { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); font-family: var(--f-display); font-weight: 600; font-size: clamp(1.8rem, 8.2vw, 3.2rem); letter-spacing: -0.045em; line-height: 1.05;
             opacity: 0; transform: translateY(40px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
         .mo-link span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: 1px; color: var(--dim); }
         .mo-link em { margin-left: auto; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.1rem; color: var(--ink-acc); letter-spacing: 0; }
@@ -593,6 +632,9 @@
             .hero-meta .hm-r { text-align: left; }
             .hero-title { max-width: 100%; }
             .founder { grid-template-columns: 1fr; }
+            .sv-card.feat, .sv-card.yt, .sv-card.br, .sv-card.tw { grid-column: 1 / -1; grid-row: auto; }
+            .web-grid { grid-template-columns: 1fr; }
+            .web-caps { grid-template-columns: 1fr 1fr; }
             .f-photo { max-height: none; }
             .hz { height: auto !important; }
             .hz-sticky { position: relative; height: auto; overflow: visible; padding-top: 30px; }
@@ -614,6 +656,8 @@
             .hz-panel, .hz-cta { padding: 24px; }
             .preloader { padding: 22px 18px; }
             .sf-row { flex-direction: column; align-items: flex-start; padding-right: 0; }
+            .web-caps { grid-template-columns: 1fr; }
+            .sv-card, .web-intro { padding: 22px; }
             .menu-overlay { padding-bottom: 90px; }
             .mode-toggle span { padding: 8px 10px; font-size: 0; gap: 0; }
             .mode-toggle span i { font-size: 1.05rem; }
@@ -681,8 +725,10 @@
             <a href="#founder" class="nav-item" data-sec="founder"><i class="ri-user-star-line"></i> Founder <span class="tw">HOLO</span></a>
             <a href="#how" class="nav-item" data-sec="how"><i class="ri-route-line"></i> How it works <span class="tw">HOLO</span></a>
             <a href="#packages" class="nav-item" data-sec="packages"><i class="ri-stack-line"></i> Packages <span class="tw">SUNSET</span></a>
+            <a href="#services" class="nav-item" data-sec="services"><i class="ri-megaphone-line"></i> Branding &amp; Ads <span class="tw">SUNSET</span></a>
             <a href="#rates" class="nav-item" data-sec="rates"><i class="ri-terminal-box-line"></i> Rate Card <span class="tw">CYBER</span></a>
             <a href="#calculator" class="nav-item" data-sec="calculator"><i class="ri-equalizer-line"></i> Calculator <span class="tw">CYBER</span></a>
+            <a href="#web" class="nav-item" data-sec="web"><i class="ri-code-box-line"></i> Websites <span class="tw">CYBER</span></a>
             <a href="#contact" class="nav-item" data-sec="contact"><i class="ri-send-plane-line"></i> Contact <span class="tw">HOLO</span></a>
             </nav>
 
@@ -699,12 +745,14 @@
         <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
             <nav class="mo-nav" aria-label="Mobile">
                 <a href="#overview" class="mo-link" style="transition-delay:0.15s"><span>01</span>Overview<em>holo</em></a>
-                <a href="#founder" class="mo-link" style="transition-delay:0.20s"><span>02</span>Founder<em>holo</em></a>
-                <a href="#how" class="mo-link" style="transition-delay:0.25s"><span>03</span>How it works<em>holo</em></a>
-                <a href="#packages" class="mo-link" style="transition-delay:0.30s"><span>04</span>Packages<em>sunset</em></a>
-                <a href="#rates" class="mo-link" style="transition-delay:0.35s"><span>05</span>Rate Card<em>cyber</em></a>
-                <a href="#calculator" class="mo-link" style="transition-delay:0.40s"><span>06</span>Calculator<em>cyber</em></a>
-                <a href="#contact" class="mo-link" style="transition-delay:0.45s"><span>07</span>Contact<em>holo</em></a>
+                <a href="#founder" class="mo-link" style="transition-delay:0.19s"><span>02</span>Founder<em>holo</em></a>
+                <a href="#how" class="mo-link" style="transition-delay:0.23s"><span>03</span>How it works<em>holo</em></a>
+                <a href="#packages" class="mo-link" style="transition-delay:0.27s"><span>04</span>Packages<em>sunset</em></a>
+                <a href="#services" class="mo-link" style="transition-delay:0.31s"><span>05</span>Branding &amp; Ads<em>sunset</em></a>
+                <a href="#rates" class="mo-link" style="transition-delay:0.35s"><span>06</span>Rate Card<em>cyber</em></a>
+                <a href="#calculator" class="mo-link" style="transition-delay:0.39s"><span>07</span>Calculator<em>cyber</em></a>
+                <a href="#web" class="mo-link" style="transition-delay:0.43s"><span>08</span>Websites<em>cyber</em></a>
+                <a href="#contact" class="mo-link" style="transition-delay:0.47s"><span>09</span>Contact<em>holo</em></a>
             </nav>
             <div class="mo-foot">
                 <a class="btn-wa wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Chat on WhatsApp</a>
@@ -731,7 +779,7 @@
                         <span class="hm-i">(IS — 01)</span>
                         <span>Instagram Reel<br><b>Growth Studio</b></span>
                         <span>Mumbai, Maharashtra<br><b id="ist-clock">IST --:--</b></span>
-                        <span class="hm-r">3 packages · 6 services<br><b>from ₹5,000</b></span>
+                        <span class="hm-r">Instagram · YouTube · X · Web<br><b>Packages from ₹5,000</b></span>
                     </div>
                     <h1 class="hero-title" id="hero-title" aria-label="Grow loud, go viral with Influra.">
                         <span class="hl" aria-hidden="true"><span class="ch">Grow</span> <span class="rotator" id="rotator"><span class="rw serif holo-text on">loud,</span><span class="rw serif holo-text">bold,</span><span class="rw serif holo-text">big,</span></span></span>
@@ -739,7 +787,7 @@
                         <span class="hl" aria-hidden="true"><span class="ch">with</span> <span class="ch serif">Influra.</span></span>
                     </h1>
                     <div class="hero-foot">
-                        <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha <strong>WhatsApp</strong> par book karo.</p>
+                        <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha <strong>WhatsApp</strong> par book karo. Saath me YouTube, X hashtags, meme-page ads aur complete websites bhi.</p>
                         <div class="hero-actions fade-up" style="transition-delay:.65s">
                             <a href="#packages" class="btn-acc magnetic" data-cursor="Explore"><i class="ri-rocket-2-line"></i> Explore Packages</a>
                             <a href="#calculator" class="btn-line magnetic" data-cursor="Build"><i class="ri-equalizer-line"></i> Build Budget</a>
@@ -852,6 +900,51 @@
                 <div class="stack" id="stack"></div>
             </section>
 
+            <!-- ================= MORE SERVICES (sunset) ================= -->
+            <section class="zone" id="services" data-theme="sunset" aria-labelledby="services-title">
+                <div class="ghost-wrap" aria-hidden="true"><div class="ghost">BEYOND INSTAGRAM — BEYOND INSTAGRAM —</div></div>
+                <div class="sec-head">
+                    <div>
+                        <div class="eyebrow">Beyond Instagram</div>
+                        <h2 class="sec-title split" id="services-title">Branding &amp; <em>Advertising</em></h2>
+                    </div>
+                    <p class="sec-sub reveal">YouTube, X (Twitter), meme pages aur brand content — har platform ke liye campaign. In services ka price requirement ke hisaab se banta hai, WhatsApp par quote lo.</p>
+                </div>
+                <div class="svc-bento">
+                    <article class="sv-card feat glass spot reveal" data-search="meme pages advertisement ads ads followers subscribers promotion">
+                        <div class="sv-top"><div class="sv-ico"><i class="ri-emotion-laugh-line"></i></div><span class="sv-n">01 / 04</span></div>
+                        <div class="sv-big">Millions<small>of followers &amp; subscribers — meme pages par aapka ad.</small></div>
+                        <div>
+                            <h3>Meme Page <em>Advertising</em></h3>
+                            <p style="margin-top:10px">Millions of followers aur subscribers wale meme pages par aapke brand, product ya content ka advertisement.</p>
+                        </div>
+                        <div class="sv-tags"><span>Meme pages</span><span>Millions of followers</span><span>Followers &amp; subscribers</span><span>Brand ads</span></div>
+                        <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want to advertise on your meme pages. Please share the details & quote." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
+                    </article>
+                    <article class="sv-card yt glass spot reveal" data-search="youtube monetization monetisation channel subscribers">
+                        <div class="sv-top"><div class="sv-ico"><i class="ri-youtube-line"></i></div><span class="sv-n">02 / 04</span></div>
+                        <h3>YouTube <em>Monetization</em></h3>
+                        <p>YouTube channel ki growth aur monetization ke liye support — channel ko monetization ki taraf le jaane ka plan.</p>
+                        <div class="sv-tags"><span>YouTube</span><span>Channel growth</span><span>Monetization support</span></div>
+                        <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want help with YouTube monetization for my channel." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
+                    </article>
+                    <article class="sv-card br glass spot reveal" data-search="post video branding brand content promotion">
+                        <div class="sv-top"><div class="sv-ico"><i class="ri-movie-2-line"></i></div><span class="sv-n">03 / 04</span></div>
+                        <h3>Post &amp; Video <em>Branding</em></h3>
+                        <p>Aapke brand ke posts aur videos ki branding aur promotion.</p>
+                        <div class="sv-tags"><span>Posts</span><span>Videos</span><span>Branding</span></div>
+                        <div class="sv-foot"><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want post & video branding for my brand." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
+                    </article>
+                    <article class="sv-card tw glass spot reveal" data-search="twitter x hashtag hashtags trend branding">
+                        <div class="sv-top"><div class="sv-ico"><i class="ri-hashtag"></i></div><span class="sv-n">04 / 04</span></div>
+                        <h3>Twitter / X <em>Hashtags</em></h3>
+                        <p>Hashtag campaigns se aapke brand ki X (Twitter) par branding.</p>
+                        <div class="sv-tags"><span>X / Twitter</span><span>Hashtag campaigns</span></div>
+                        <div class="sv-foot"><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want a Twitter / X hashtag branding campaign." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
+                    </article>
+                </div>
+            </section>
+
             <!-- ================= WORLD 3: CYBER ================= -->
             <section class="zone" id="rates" data-theme="cyber">
                 <div class="ghost-wrap" aria-hidden="true"><div class="ghost">RATES — RATES — RATES</div></div>
@@ -908,6 +1001,38 @@
                             <a href="#" target="_blank" rel="noopener" class="btn-wa full" id="calc-wa"><i class="ri-whatsapp-fill"></i> Send Budget on WhatsApp</a>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ================= WEB & TECH (cyber) ================= -->
+            <section class="zone" id="web" data-theme="cyber" aria-labelledby="web-title">
+                <div class="ghost-wrap" aria-hidden="true"><div class="ghost">WEBSITES — SERVERS — HOSTING —</div></div>
+                <div class="sec-head">
+                    <div>
+                        <div class="eyebrow">Web &amp; Tech</div>
+                        <h2 class="sec-title" id="web-title"><span class="glitch" data-text="Websites, End-to-End_">Websites, End-to-End_</span></h2>
+                    </div>
+                    <p class="sec-sub reveal">Website banwani hai? Design se backend, HRMS, server setup aur hosting tak — har cheez ek jagah.</p>
+                </div>
+                <div class="web-grid">
+                    <div class="web-intro glass spot reveal" data-search="website development backend hrms server hosting">
+                        <h3>Big websites, <em>proper setup.</em></h3>
+                        <p>Hum bade-level websites banate hain — proper setup ke saath. HRMS, server setup, backend aur hosting — every single thing.</p>
+                        <div class="sv-tags"><span>Websites</span><span>HRMS</span><span>Servers</span><span>Backend</span><span>Hosting</span></div>
+                        <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Build" data-msg="Hey Influra Socialites! I want to discuss a website project (development, backend, server & hosting)." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Discuss Your Website</a></div>
+                    </div>
+                    <div class="term glass reveal" aria-hidden="true">
+                        <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:10px">influra — build</span></div>
+                        <div class="term-body" id="term-body"></div>
+                    </div>
+                </div>
+                <div class="web-caps">
+                    <div class="cap glass spot reveal" data-search="website development design frontend"><div class="sv-ico"><i class="ri-layout-masonry-line"></i></div><div><h4>Website development</h4><p>Bade-level websites, proper setup ke saath.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="backend api database"><div class="sv-ico"><i class="ri-server-line"></i></div><div><h4>Backend</h4><p>Website ka poora backend system.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="hrms hr management system"><div class="sv-ico"><i class="ri-team-line"></i></div><div><h4>HRMS</h4><p>HRMS (HR management system) setup.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="server setup"><div class="sv-ico"><i class="ri-cpu-line"></i></div><div><h4>Server setup</h4><p>Server ka complete setup.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="hosting deployment domain"><div class="sv-ico"><i class="ri-cloud-line"></i></div><div><h4>Hosting</h4><p>Website hosting aur live deployment.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="end to end complete setup everything"><div class="sv-ico"><i class="ri-checkbox-multiple-line"></i></div><div><h4>Every single thing</h4><p>End-to-end — website se jude saare kaam ek jagah.</p></div></div>
                 </div>
             </section>
 
@@ -1154,8 +1279,36 @@
             let shown = 0;
             document.querySelectorAll('#rate-body tr').forEach(tr => { const ok = tr.dataset.search.includes(q); tr.style.display = ok ? '' : 'none'; if (ok) shown++; });
             $('rate-empty').style.display = shown ? 'none' : 'block';
-            if (q.length === 1) $('rates').scrollIntoView({ behavior: 'smooth' });
+            // also filter the branding / web service cards
+            let firstCard = null;
+            document.querySelectorAll('.sv-card[data-search], .cap[data-search], .web-intro[data-search]').forEach(c => {
+                const ok = !q || (c.dataset.search + ' ' + c.textContent).toLowerCase().includes(q);
+                c.style.opacity = ok ? '' : '.25';
+                if (ok && q && !firstCard) firstCard = c;
+            });
+            clearTimeout(window.__srch);
+            window.__srch = setTimeout(() => {
+                if (!q) return;
+                const target = shown ? $('rates') : firstCard;
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 450);
         });
+
+        // web section: build terminal types once when visible
+        const TERM = [['cmd', '$ influra build --website'], ['ok', '✓ website design & development'], ['ok', '✓ backend'], ['ok', '✓ HRMS'], ['ok', '✓ server setup'], ['ok', '✓ hosting'], ['ok', '✓ every single thing'], ['cmd', '→ live']];
+        let termDone = false;
+        function typeTerm() {
+            if (termDone) return; termDone = true;
+            const body = $('term-body');
+            if (reduceMotion) { body.innerHTML = TERM.map(([c, t]) => `<div class="${c}">${t}</div>`).join(''); return; }
+            let li = 0;
+            (function line() {
+                if (li >= TERM.length) { body.insertAdjacentHTML('beforeend', '<span class="caret"></span>'); return; }
+                const [c, t] = TERM[li++], el = document.createElement('div'); el.className = c; body.appendChild(el);
+                let k = 0; (function ch() { el.textContent = t.slice(0, ++k); if (k < t.length) setTimeout(ch, 22); else setTimeout(line, 260); })();
+            })();
+        }
+        new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { typeTerm(); o.disconnect(); } }), { threshold: .4 }).observe($('term-body'));
 
         let hudTyped = false;
         function typeHud() {
@@ -1412,7 +1565,7 @@
         });
 
         // marquee
-        const MQ = [['Views', 'Likes', 'Shares', 'Reposts', 'Saves', 'Followers'], ['go viral', 'Influra', 'grow loud', 'Socialites']];
+        const MQ = [['Views', 'Likes', 'YouTube', 'Shares', 'X Hashtags', 'Followers', 'Meme Pages'], ['go viral', 'Influra', 'websites', 'Socialites', 'grow loud']];
         document.querySelectorAll('.mq-row').forEach((row, r) => {
             row.innerHTML = MQ[r].map((w, i) => `<span class="${r ? (i % 2 ? '' : 'serif grad-text') : (i % 2 ? 'grad-text' : 'out')}">${w}</span><span class="dia">◆</span>`).join('').repeat(6);
         });
