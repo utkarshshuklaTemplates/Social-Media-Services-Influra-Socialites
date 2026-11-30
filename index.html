@@ -563,6 +563,7 @@
         .rate-table td { padding: 14px 16px; background: var(--glass2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); vertical-align: middle; transition: background .2s; }
         .rate-table td:first-child { border-left: 1px solid var(--line); border-radius: calc(var(--r)/2) 0 0 calc(var(--r)/2); }
         .rate-table td:last-child { border-right: 1px solid var(--line); border-radius: 0 calc(var(--r)/2) calc(var(--r)/2) 0; text-align: right; }
+        .rate-table tr.reveal { transform-origin: 0 50%; }
         .rate-table tr:hover td { background: color-mix(in srgb, var(--acc1) 10%, var(--glass2)); }
         .rt-idx { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--dim); margin-right: 12px; }
         .svc { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; color: var(--text); }
@@ -649,12 +650,60 @@
         @media (hover: none) { .cursor { display: none; } }
         .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .3s; }
 
-        .reveal { opacity: 0; transform-origin: 50% 0; transform: perspective(1200px) translateY(70px) rotateX(16deg) scale(.96); filter: blur(8px);
-            transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1), filter .9s; }
+        /* =====================================================================
+           SCROLL MOTION SYSTEM — every section has its own entrance.
+           --dir = 1 when the element is below the viewport, -1 when it has
+           left through the top, so scrolling back reverses the same motion.
+           ===================================================================== */
+        .reveal { --dir: 1; opacity: 0; transform-origin: 50% 0; filter: blur(8px);
+            transform: perspective(1200px) translateY(calc(var(--dir) * 70px)) rotateX(calc(var(--dir) * 16deg)) scale(.96);
+            transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1), filter .8s, clip-path 1s cubic-bezier(.7,0,.2,1); }
+        .reveal.above { --dir: -1; transform-origin: 50% 100%; }
+        .reveal:not(.in) { transition-delay: 0s !important; transition-duration: .55s, .7s, .55s, .7s; }
         .reveal.in { opacity: 1; transform: none; filter: none; }
+
+        /* POP — springy bounce */
+        .reveal[data-anim="pop"] { transform: translateY(calc(var(--dir) * 40px)) scale(.6); filter: none;
+            transition: opacity .5s ease, transform .9s cubic-bezier(.34,1.56,.64,1); }
+        .reveal[data-anim="pop"].in { transform: none; }
+        /* SLIDE from left / right with a small tilt */
+        .reveal[data-anim="slide-l"] { transform: translateX(-140px) rotate(calc(var(--dir) * -3deg)); filter: blur(6px); }
+        .reveal[data-anim="slide-r"] { transform: translateX(140px) rotate(calc(var(--dir) * 3deg)); filter: blur(6px); }
+        /* FLIP — 3D card turn */
+        .reveal[data-anim="flip"] { transform: perspective(1100px) rotateY(calc(var(--dir) * -38deg)) translateY(calc(var(--dir) * 40px)) scale(.94); transform-origin: 0 50%; filter: none; }
+        /* SWING — hinged on the top-left corner */
+        .reveal[data-anim="swing"] { transform: rotate(calc(var(--dir) * -9deg)) translateY(calc(var(--dir) * 60px)); transform-origin: 0 0; filter: none; }
+        /* FLOAT — rises up, then keeps bobbing gently */
+        .reveal[data-anim="float"] { transform: translateY(calc(var(--dir) * 130px)) rotate(calc(var(--dir) * -5deg)) scale(.92); filter: none;
+            transition: opacity .8s ease, transform 1.3s cubic-bezier(.2,.9,.2,1); }
+        .reveal[data-anim="float"].in { animation: idleFloat 6s ease-in-out infinite; }
+        @keyframes idleFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+        /* WIPE — clipped reveal like a scanner */
+        .reveal[data-anim="wipe"] { transform: translateX(calc(var(--dir) * -30px)); filter: none; clip-path: inset(0 100% 0 0); }
+        .reveal[data-anim="wipe"].above { clip-path: inset(0 0 0 100%); }
+        .reveal[data-anim="wipe"].in { clip-path: inset(0 0 0 0); }
+        /* ZOOM — comes in from big + blurry */
+        .reveal[data-anim="zoom"] { transform: scale(1.16); filter: blur(14px); }
+        /* CASCADE — diagonal drop from the right */
+        .reveal[data-anim="cascade"] { transform: translate(90px, calc(var(--dir) * 50px)) rotate(calc(var(--dir) * 5deg)); filter: none; }
+        /* UNFOLD — folds open like paper */
+        .reveal[data-anim="unfold"] { transform: perspective(900px) rotateX(calc(var(--dir) * -75deg)); transform-origin: 50% 0; filter: none; }
+        .reveal[data-anim="unfold"].above { transform-origin: 50% 100%; }
+        /* ROW — table rows slide in one by one */
+        .reveal[data-anim="row"] { transform: translateX(calc(var(--dir) * 60px)); filter: none; }
+
+        /* final state wins over every variant */
+        .reveal[data-anim].in { opacity: 1; transform: none; filter: none; }
+
+        /* Section headings: words rise in, and drop back the way they came */
         .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
         .split .w > span { display: inline-block; transform: translateY(110%) rotate(6deg); transition: transform 1s cubic-bezier(.2,.9,.2,1); }
+        .split.above .w > span { transform: translateY(-110%) rotate(-6deg); }
         .split.in .w > span { transform: none; }
+        .split:not(.in) .w > span { transition-duration: .6s; transition-delay: 0s !important; }
+        /* Ghost words + eyebrows also fade with their section */
+        .eyebrow { transition: opacity .6s, transform .8s var(--ease); }
+        .zone.off .eyebrow { opacity: 0; transform: translateY(calc(var(--zdir, 1) * 20px)); }
 
         /* MICRO-INTERACTIONS */
         .magnetic { transition: transform .45s var(--ease); }
@@ -778,7 +827,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .iri, .lb, .floor, .holo-text { animation: none !important; }
-            .reveal, .split .w > span, .hero-title .c, .fade-up, .mo-link { opacity: 1; transform: none !important; filter: none; }
+            .reveal, .split .w > span, .hero-title .c, .fade-up, .mo-link, .zone.off .eyebrow { opacity: 1; transform: none !important; filter: none; clip-path: none !important; animation: none !important; }
             .hero-scroll svg { animation: none; }
         }
     </style>
@@ -1380,7 +1429,7 @@
         $('stack').innerHTML = PACKAGES.map((p, i) => {
             const msg = `Hey ${BRAND}! I want to book the ${formatINR(p.price)} "${p.name}" (${shortNum(p.q.views)} Views).`;
             return `
-            <div class="stack-item" style="--i:${i}">
+            <div class="stack-item reveal" data-anim="pop" style="--i:${i}">
               <div class="stack-inner">
                 <article class="pkg glass" style="--c:${p.color}">
                     <div class="pkg-glow"></div>
@@ -1421,7 +1470,7 @@
         // =================================================================
         $('rate-body').innerHTML = SERVICES.map((s, i) => {
             const msg = `Hey ${BRAND}! I want to order Instagram ${s.label} (${formatINR(s.rate)} ${s.unitText}).`;
-            return `<tr data-search="${(s.label + ' ' + s.basis).toLowerCase()}">
+            return `<tr class="reveal" data-anim="row" data-search="${(s.label + ' ' + s.basis).toLowerCase()}">
                 <td><span class="rt-idx">0${i + 1}</span><span class="svc"><span class="svc-ico"><i class="${s.icon}"></i></span>${s.label}</span></td>
                 <td>${s.basis}</td>
                 <td><span class="tag-ok"><i class="ri-shield-check-line"></i> ORGANIC / NON-FAKE</span></td>
@@ -1637,15 +1686,51 @@
         // =================================================================
         // REVEALS
         // =================================================================
+        // Each section gets its own entrance style (selector → animation)
+        const MOTION = [
+            ['#overview .b-services', 'slide-l'], ['#overview .chart-card', 'slide-r'], ['#overview .kpi', 'pop'],
+            ['#founder .f-photo', 'flip'], ['#founder .f-role, #founder .f-line, #founder .f-actions, #founder .f-meta', 'slide-r'],
+            ['#explore .pf', 'swing'], ['#explore .goal', 'flip'],
+            ['#services .sv-card', 'float'],
+            ['#rates .rate-panel, #rates .notes', 'wipe'],
+            ['#calculator .calc', 'zoom'],
+            ['#web .web-intro', 'slide-l'], ['#web .term', 'wipe'], ['#web .cap', 'cascade'],
+            ['#contact .contact', 'unfold'],
+            ['.sec-sub', 'slide-r']
+        ];
+        MOTION.forEach(([sel, anim]) => document.querySelectorAll(sel).forEach(el => { if (el.classList.contains('reveal') && !el.dataset.anim) el.dataset.anim = anim; }));
+
+        // stagger siblings (only on the way in)
+        document.querySelectorAll('.reveal').forEach(el => {
+            const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+            const i = sibs.indexOf(el);
+            el.style.transitionDelay = Math.min(i, 6) * 90 + 'ms';
+            if (el.dataset.anim === 'float') el.style.animationDelay = (i * .7).toFixed(1) + 's';
+        });
+
+        // Reversible: elements animate in when they enter the band, and back out
+        // (towards the side they left from) when they leave it — both directions.
         const io = new IntersectionObserver(es => es.forEach(en => {
-            if (!en.isIntersecting) return;
             const t = en.target;
-            t.classList.add('in');
-            if (t.dataset.kpi !== undefined && !reduceMotion) countUp(t);
-            if (t.classList.contains('chart-card')) setTimeout(() => t.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 300);
-            io.unobserve(t);
-        }), { threshold: .12 });
-        document.querySelectorAll('.reveal, .split').forEach((el, i) => { if (el.classList.contains('reveal')) el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+            if (en.isIntersecting) {
+                t.classList.remove('above');
+                t.classList.add('in');
+                if (t.dataset.kpi !== undefined && !reduceMotion && !t.dataset.counted) { t.dataset.counted = 1; countUp(t); }
+                if (t.classList.contains('chart-card')) setTimeout(() => t.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 300);
+            } else {
+                t.classList.toggle('above', en.boundingClientRect.top < 0);
+                t.classList.remove('in');
+                if (t.classList.contains('chart-card')) t.querySelectorAll('.bar-fill').forEach(b => b.style.width = '0');
+            }
+        }), { rootMargin: '-7% 0px -7% 0px', threshold: 0 });
+        document.querySelectorAll('.reveal, .split').forEach(el => io.observe(el));
+
+        // section-level: eyebrow chips fade with their section
+        const zio = new IntersectionObserver(es => es.forEach(en => {
+            en.target.classList.toggle('off', !en.isIntersecting);
+            en.target.style.setProperty('--zdir', en.boundingClientRect.top < 0 ? -1 : 1);
+        }), { rootMargin: '-10% 0px -10% 0px' });
+        document.querySelectorAll('.zone').forEach(z => zio.observe(z));
 
         // =================================================================
         // SIDEBAR + MOBILE DRAWER
@@ -1835,6 +1920,7 @@
         }
         sizeHz(); addEventListener('resize', sizeHz);
         document.fonts && document.fonts.ready.then(sizeHz);
+        const revealEls = [...document.querySelectorAll('.reveal, .split')]; let frameN = 0;
         let sY = scrollY, lastY = sY, vel = 0, mx = 0, my = 0, smx = 0, smy = 0, mqOff = 0, lastSec = '';
         addEventListener('mousemove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
 
@@ -1939,6 +2025,13 @@
                 inner.style.transform = `scale(${(1 - o * .07).toFixed(4)}) rotateX(${(o * 6).toFixed(2)}deg)`;
                 inner.style.filter = `brightness(${(1 - o * .45).toFixed(3)}) blur(${(o * 2).toFixed(2)}px)`;
             });
+
+            // keep hidden reveals oriented (handles anchor jumps that skip past elements)
+            if ((++frameN & 7) === 0) for (const el of revealEls) {
+                if (el.classList.contains('in')) continue;
+                const r = el.getBoundingClientRect();
+                el.classList.toggle('above', r.bottom < 0);
+            }
 
             // cursor
             ccx += (cx - ccx) * .22; ccy += (cy - ccy) * .22;
