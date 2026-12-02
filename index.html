@@ -849,6 +849,14 @@
     <script>
         // apply saved / system day-night mode before paint (no flash)
         document.documentElement.classList.add('is-loading');
+        // always open on the home page (top) after every refresh
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        const goHome = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        goHome();
+        addEventListener('beforeunload', goHome);
+        addEventListener('load', goHome);
+        addEventListener('pageshow', goHome);
         (function () {
             let m = null;
             try { m = localStorage.getItem('influra-mode'); } catch (e) {}
