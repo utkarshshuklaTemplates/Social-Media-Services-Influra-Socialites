@@ -642,12 +642,25 @@
         .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 58px; height: 58px; display: grid; place-items: center; font-size: 1.8rem; color: #04201a; background: var(--wa); border-radius: calc(var(--r) * .6); box-shadow: 0 12px 30px rgba(20,184,166,.5); }
         .cursor { position: fixed; top: 0; left: 0; z-index: 200; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
         .cursor.on { opacity: 1; }
-        .cur-dia { position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; border: 1.5px solid var(--acc2); border-radius: 4px; transition: width .35s var(--ease), height .35s var(--ease), left .35s var(--ease), top .35s var(--ease), background .3s, border-color .3s; }
-        .cursor.big .cur-dia { width: 54px; height: 54px; left: -27px; top: -27px; background: color-mix(in srgb, var(--acc2) 15%, transparent); }
-        .cursor.label .cur-dia { width: 84px; height: 84px; left: -42px; top: -42px; border-radius: 14px; background: color-mix(in srgb, var(--acc2) 88%, transparent); border-color: transparent; }
+        .cursor, .like-fx { --heart-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.2-4.4-9.4-8.9C1 8.3 2.9 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.7 0 5.6 3.8 4 7.1-2.2 4.5-9.4 8.9-9.4 8.9z' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"); --heart-f: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.2-4.4-9.4-8.9C1 8.3 2.9 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.7 0 5.6 3.8 4 7.1-2.2 4.5-9.4 8.9-9.4 8.9z' fill='%23000' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+        .cur-dia { position: absolute; width: 26px; height: 26px; left: -13px; top: -13px; background: var(--text); -webkit-mask: var(--heart-o) center / contain no-repeat; mask: var(--heart-o) center / contain no-repeat; transition: width .35s var(--ease), height .35s var(--ease), left .35s var(--ease), top .35s var(--ease), background .3s; }
+        .cursor.big .cur-dia { width: 34px; height: 34px; left: -17px; top: -17px; background: #ff3040; -webkit-mask-image: var(--heart-f); mask-image: var(--heart-f); }
+        .cursor.label .cur-dia { width: 92px; height: 92px; left: -46px; top: -48px; background: linear-gradient(135deg, #ff3040, #ff7a59); -webkit-mask-image: var(--heart-f); mask-image: var(--heart-f); }
         .cur-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); font-family: 'JetBrains Mono', monospace; font-size: .66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .25s, transform .35s var(--ease); }
         .cursor.label .cur-label { opacity: 1; transform: translate(-50%, -50%); }
         @media (hover: none) { .cursor { display: none; } }
+        /* INSTAGRAM-STYLE LIKE BURST (on click / tap) */
+        .cursor.tap .cur-dia { animation: heartTap .45s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes heartTap { 0% { scale: 1; } 40% { scale: 1.45; } 100% { scale: 1; } }
+        .like-fx { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 190; pointer-events: none; }
+        .like-fx svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+        .like-big { position: absolute; width: 72px; height: 72px; left: -36px; top: -36px; color: #ff3040; filter: drop-shadow(0 8px 18px rgba(255,48,64,.45)); animation: likePop 1s cubic-bezier(.2,.9,.2,1) both; }
+        @keyframes likePop { 0% { transform: scale(0); opacity: 0; } 15% { transform: scale(1.25); opacity: 1; } 30% { transform: scale(.92); } 45% { transform: scale(1.05); } 70% { transform: scale(1); opacity: 1; } 100% { transform: translateY(-40px) scale(.6); opacity: 0; } }
+        .like-mini { position: absolute; width: 20px; height: 20px; left: -10px; top: -10px; color: #ff3040; animation: likeFloat 1.3s ease-out both; }
+        .like-mini.alt { color: #ff7a59; }
+        @keyframes likeFloat { 0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -150px) scale(var(--s)) rotate(var(--hr)); } }
+        .like-count { position: absolute; left: 0; top: -62px; white-space: nowrap; padding: 4px 10px; border-radius: 20px; background: #ff3040; color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .78rem; box-shadow: 0 6px 16px rgba(255,48,64,.4); animation: likeCount 1.2s cubic-bezier(.2,.9,.2,1) both; }
+        @keyframes likeCount { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.6); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; transform: translate(-50%, -14px); } 100% { opacity: 0; transform: translate(-50%, -30px); } }
         .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .3s; }
 
         /* =====================================================================
@@ -858,7 +871,7 @@
     <canvas id="gem-canvas"></canvas>
     <div class="progress" id="progress"></div>
     <div class="scrim" id="scrim"></div>
-    <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico">◆</span><div><b id="toast-t">Explorer unlocked!</b><span id="toast-s">Poori site explore kar li 🎉</span></div><button type="button" id="toast-x" aria-label="Close">×</button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-ico">◆</span><div><b id="toast-t">Explorer unlocked!</b><span id="toast-s">You've explored the whole site 🎉</span></div><button type="button" id="toast-x" aria-label="Close">×</button></div>
     <div class="cursor" id="cursor" aria-hidden="true"><i class="cur-dia"></i><span class="cur-label" id="cur-label"></span></div>
     <button type="button" class="mode-toggle magnetic" id="mode-toggle" aria-label="Toggle day / night mode">
         <i class="knob"></i>
@@ -952,7 +965,7 @@
                         <span class="sticker mono hide-sm hide-md" style="right:23%; top:6%; --rot:-4deg; animation-delay:1.55s">₹5K → 100K views</span>
                     </div>
                     <div class="hero-foot">
-                        <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves aur followers — ready-made growth packages ya apna custom campaign. Budget calculate karo aur seedha <strong>WhatsApp</strong> par book karo. Saath me YouTube, X hashtags, meme-page ads aur complete websites bhi.</p>
+                        <p class="hero-sub fade-up" style="transition-delay:.5s">Reel views, likes, shares, saves and followers — ready-made growth packages or your own custom campaign. Calculate your budget and book directly on <strong>WhatsApp</strong>. Plus YouTube, X hashtags, meme-page ads and complete websites too.</p>
                         <div class="hero-actions fade-up" style="transition-delay:.65s">
                             <a href="#packages" class="btn-acc magnetic" data-cursor="Explore"><i class="ri-rocket-2-line"></i> Explore Packages</a>
                             <a href="#calculator" class="btn-line magnetic" data-cursor="Build"><i class="ri-equalizer-line"></i> Build Budget</a>
@@ -993,7 +1006,7 @@
                         <div class="eyebrow">Meet the strategist</div>
                         <h2 class="f-name split" id="founder-title">Utkarsh <em>Shukla</em></h2>
                         <div class="f-role reveal"><i class="ri-line-chart-line"></i> Social Media Strategist</div>
-                        <p class="f-line reveal">Influra Socialites ke peeche ka chehra. Package choose karna ho ya custom campaign banana ho — seedha mujhse WhatsApp par baat karo.</p>
+                        <p class="f-line reveal">The face behind Influra Socialites. Whether you want to pick a package or build a custom campaign — talk to me directly on WhatsApp.</p>
                         <div class="f-actions reveal">
                             <a class="btn-acc magnetic wa-link" data-cursor="Chat" data-msg="Hey Utkarsh! I want to grow my Instagram with Influra Socialites." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Talk to Utkarsh</a>
                             <a class="btn-line magnetic" href="https://www.instagram.com/utkarshshukla____/" target="_blank" rel="noopener" data-cursor="Follow"><i class="ri-instagram-line"></i> Follow on Instagram</a>
@@ -1014,7 +1027,7 @@
                         <div class="eyebrow">Start exploring</div>
                         <h2 class="sec-title split" id="explore-title">Tap. Pick. <em>Grow.</em></h2>
                     </div>
-                    <p class="sec-sub reveal">Kisi bhi tile par tap karo aur seedha us service par pahuncho — ya apna goal chuno, hum bata denge kahan se shuru karna hai.</p>
+                    <p class="sec-sub reveal">Tap any tile to jump straight to that service — or pick your goal and we'll tell you where to start.</p>
                 </div>
                 <div class="explore">
                     <div class="pf glass spot reveal">
@@ -1033,13 +1046,13 @@
                         <nav class="pf-grid" aria-label="Explore the site"><a href="#packages" class="tile" style="--bg:linear-gradient(135deg,#f97316,#db2777)" data-cursor="Explore"><i class="ri-stack-line ti"></i><b>Growth Packages</b><small>from ₹5,000 →</small></a><a href="#rates" class="tile" style="--bg:linear-gradient(135deg,#16a34a,#0e7490)" data-cursor="Explore"><i class="ri-price-tag-3-line ti"></i><b>Rate Card</b><small>6 services →</small></a><a href="#calculator" class="tile" style="--bg:linear-gradient(135deg,#0f766e,#4d7c0f)" data-cursor="Explore"><i class="ri-equalizer-line ti"></i><b>Budget Console</b><small>build your mix →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#db2777,#9333ea)" data-cursor="Explore"><i class="ri-emotion-laugh-line ti"></i><b>Meme Page Ads</b><small>millions reach →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#dc2626,#ea580c)" data-cursor="Explore"><i class="ri-youtube-line ti"></i><b>YouTube</b><small>monetization →</small></a><a href="#services" class="tile" style="--bg:linear-gradient(135deg,#0f172a,#334155)" data-cursor="Explore"><i class="ri-hashtag ti"></i><b>X Hashtags</b><small>branding →</small></a><a href="#web" class="tile" style="--bg:linear-gradient(135deg,#2563eb,#7c3aed)" data-cursor="Explore"><i class="ri-code-box-line ti"></i><b>Websites</b><small>end-to-end →</small></a><a href="#founder" class="tile" style="--bg:linear-gradient(135deg,#7c3aed,#ec4899)" data-cursor="Explore"><i class="ri-user-star-line ti"></i><b>Founder</b><small>Utkarsh Shukla →</small></a><a href="#how" class="tile" style="--bg:linear-gradient(135deg,#0891b2,#7c3aed)" data-cursor="Explore"><i class="ri-route-line ti"></i><b>How it works</b><small>3 steps →</small></a></nav>
                     </div>
                     <div class="goal glass spot reveal">
-                        <h3>Kya grow karna <em>hai?</em></h3>
-                        <p>Apna goal chuno — instant suggestion milega.</p>
+                        <h3>What do you want to <em>grow?</em></h3>
+                        <p>Pick your goal — get an instant suggestion.</p>
                         <div class="goal-opts" role="group" aria-label="Choose your goal"><button type="button" class="gopt" data-goal="views"><i class="ri-eye-line"></i>Reel views & likes</button><button type="button" class="gopt" data-goal="custom"><i class="ri-equalizer-line"></i>Exact numbers</button><button type="button" class="gopt" data-goal="yt"><i class="ri-youtube-line"></i>YouTube channel</button><button type="button" class="gopt" data-goal="x"><i class="ri-hashtag"></i>X / Twitter trend</button><button type="button" class="gopt" data-goal="meme"><i class="ri-emotion-laugh-line"></i>Meme page ads</button><button type="button" class="gopt" data-goal="web"><i class="ri-code-box-line"></i>Website / HRMS / server</button></div>
                         <div class="g-result" id="g-result" aria-live="polite">
                             <span class="gr-k">◆ Waiting for your pick</span>
-                            <h4>Upar se ek goal choose karo.</h4>
-                            <p style="color:var(--muted)">Har goal ke liye sahi section aur WhatsApp par direct quote ka option yahan aayega.</p>
+                            <h4>Choose a goal from above.</h4>
+                            <p style="color:var(--muted)">The right section for your goal and an option to get a direct quote on WhatsApp will appear here.</p>
                         </div>
                     </div>
                 </div>
@@ -1060,21 +1073,21 @@
                             <span class="hz-n">01</span>
                             <div class="hz-ico"><i class="ri-stack-line"></i></div>
                             <h3>Pick a <em>package</em></h3>
-                            <p>Starter, Growth ya Mega Scale — har package ke views, likes, shares, reposts aur saves clearly listed hain.</p>
+                            <p>Starter, Growth or Mega Scale — every package clearly lists its views, likes, shares, reposts and saves.</p>
                             <a href="#packages" class="hz-link">View packages <i class="ri-arrow-right-up-line"></i></a>
                         </article>
                         <article class="hz-panel glass spot">
                             <span class="hz-n">02</span>
                             <div class="hz-ico"><i class="ri-equalizer-line"></i></div>
                             <h3>Or build <em>your own</em></h3>
-                            <p>Budget Console me har service ki quantity set karo — slider, number ya +/− se. Total live update hota hai.</p>
+                            <p>Set the quantity for each service in the Budget Console — with the slider, a number or +/−. The total updates live.</p>
                             <a href="#calculator" class="hz-link">Open console <i class="ri-arrow-right-up-line"></i></a>
                         </article>
                         <article class="hz-panel glass spot">
                             <span class="hz-n">03</span>
                             <div class="hz-ico"><i class="ri-whatsapp-line"></i></div>
                             <h3>Send on <em>WhatsApp</em></h3>
-                            <p>Ek click me poora budget summary WhatsApp par chala jaata hai — +91 97649 79543.</p>
+                            <p>Your full budget summary goes to WhatsApp in one click — +91 97649 79543.</p>
                             <a class="hz-link wa-link" data-msg="Hey Influra Socialites! I want to grow my Instagram." href="#" target="_blank" rel="noopener">Start chat <i class="ri-arrow-right-up-line"></i></a>
                         </article>
                         <article class="hz-panel hz-cta">
@@ -1098,7 +1111,7 @@
                         <div class="eyebrow">One-time reel growth</div>
                         <h2 class="sec-title split">Growth <em>Packages</em></h2>
                     </div>
-                    <p class="sec-sub reveal">Scroll karo — packages ek ke upar ek stack hote jayenge. Ek reel ka starter boost, ya bade packages jo kitni bhi reels me split ho sakte hain.</p>
+                    <p class="sec-sub reveal">Keep scrolling — the packages stack on top of each other. A starter boost for one reel, or bigger packages that can be split across any number of reels.</p>
                 </div>
                 <div class="stack" id="stack"></div>
             </section>
@@ -1111,15 +1124,15 @@
                         <div class="eyebrow">Beyond Instagram</div>
                         <h2 class="sec-title split" id="services-title">Branding &amp; <em>Advertising</em></h2>
                     </div>
-                    <p class="sec-sub reveal">YouTube, X (Twitter), meme pages aur brand content — har platform ke liye campaign. In services ka price requirement ke hisaab se banta hai, WhatsApp par quote lo.</p>
+                    <p class="sec-sub reveal">YouTube, X (Twitter), meme pages and brand content — campaigns for every platform. These services are priced based on your requirements, so get a quote on WhatsApp.</p>
                 </div>
                 <div class="svc-bento">
                     <article class="sv-card feat glass spot reveal" data-search="meme pages advertisement ads ads followers subscribers promotion">
                         <div class="sv-top"><div class="sv-ico"><i class="ri-emotion-laugh-line"></i></div><span class="sv-n">01 / 04</span></div>
-                        <div class="sv-big">Millions<small>of followers &amp; subscribers — meme pages par aapka ad.</small></div>
+                        <div class="sv-big">Millions<small>of followers &amp; subscribers — your ad on meme pages.</small></div>
                         <div>
                             <h3>Meme Page <em>Advertising</em></h3>
-                            <p style="margin-top:10px">Millions of followers aur subscribers wale meme pages par aapke brand, product ya content ka advertisement.</p>
+                            <p style="margin-top:10px">Advertise your brand, product or content on meme pages with millions of followers and subscribers.</p>
                         </div>
                         <div class="sv-tags"><span>Meme pages</span><span>Millions of followers</span><span>Followers &amp; subscribers</span><span>Brand ads</span></div>
                         <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want to advertise on your meme pages. Please share the details & quote." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
@@ -1127,21 +1140,21 @@
                     <article class="sv-card yt glass spot reveal" data-search="youtube monetization monetisation channel subscribers">
                         <div class="sv-top"><div class="sv-ico"><i class="ri-youtube-line"></i></div><span class="sv-n">02 / 04</span></div>
                         <h3>YouTube <em>Monetization</em></h3>
-                        <p>YouTube channel ki growth aur monetization ke liye support — channel ko monetization ki taraf le jaane ka plan.</p>
+                        <p>Support for YouTube channel growth and monetization — a plan to take your channel towards monetization.</p>
                         <div class="sv-tags"><span>YouTube</span><span>Channel growth</span><span>Monetization support</span></div>
                         <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want help with YouTube monetization for my channel." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
                     </article>
                     <article class="sv-card br glass spot reveal" data-search="post video branding brand content promotion">
                         <div class="sv-top"><div class="sv-ico"><i class="ri-movie-2-line"></i></div><span class="sv-n">03 / 04</span></div>
                         <h3>Post &amp; Video <em>Branding</em></h3>
-                        <p>Aapke brand ke posts aur videos ki branding aur promotion.</p>
+                        <p>Branding and promotion for your brand's posts and videos.</p>
                         <div class="sv-tags"><span>Posts</span><span>Videos</span><span>Branding</span></div>
                         <div class="sv-foot"><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want post & video branding for my brand." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
                     </article>
                     <article class="sv-card tw glass spot reveal" data-search="twitter x hashtag hashtags trend branding">
                         <div class="sv-top"><div class="sv-ico"><i class="ri-hashtag"></i></div><span class="sv-n">04 / 04</span></div>
                         <h3>Twitter / X <em>Hashtags</em></h3>
-                        <p>Hashtag campaigns se aapke brand ki X (Twitter) par branding.</p>
+                        <p>Branding for your brand on X (Twitter) through hashtag campaigns.</p>
                         <div class="sv-tags"><span>X / Twitter</span><span>Hashtag campaigns</span></div>
                         <div class="sv-foot"><a class="btn-wa magnetic wa-link" data-cursor="Quote" data-msg="Hey Influra Socialites! I want a Twitter / X hashtag branding campaign." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Get a Quote</a></div>
                     </article>
@@ -1156,7 +1169,7 @@
                         <div class="eyebrow">All prices in INR</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Rate Card_">Rate Card_</span></h2>
                     </div>
-                    <p class="sec-sub reveal">Har service ka clear per-unit rate. Jo chahiye alag se order karo.</p>
+                    <p class="sec-sub reveal">A clear per-unit rate for every service. Order whatever you need separately.</p>
                 </div>
                 <div class="hud-line" id="hud-line"></div>
                 <div class="rate-panel glass spot reveal">
@@ -1181,7 +1194,7 @@
                         <div class="eyebrow">Custom campaign builder</div>
                         <h2 class="sec-title"><span class="glitch" data-text="Budget Console_">Budget Console_</span></h2>
                     </div>
-                    <p class="sec-sub reveal">Sliders ghumao ya number daalo — instant INR budget aur WhatsApp summary tayar.</p>
+                    <p class="sec-sub reveal">Move the sliders or enter a number — get an instant INR budget and a ready WhatsApp summary.</p>
                 </div>
                 <div class="calc glass reveal">
                     <div class="calc-head">
@@ -1215,12 +1228,12 @@
                         <div class="eyebrow">Web &amp; Tech</div>
                         <h2 class="sec-title" id="web-title"><span class="glitch" data-text="Websites, End-to-End_">Websites, End-to-End_</span></h2>
                     </div>
-                    <p class="sec-sub reveal">Website banwani hai? Design se backend, HRMS, server setup aur hosting tak — har cheez ek jagah.</p>
+                    <p class="sec-sub reveal">Need a website? From design to backend, HRMS, server setup and hosting — everything in one place.</p>
                 </div>
                 <div class="web-grid">
                     <div class="web-intro glass spot reveal" data-search="website development backend hrms server hosting">
                         <h3>Big websites, <em>proper setup.</em></h3>
-                        <p>Hum bade-level websites banate hain — proper setup ke saath. HRMS, server setup, backend aur hosting — every single thing.</p>
+                        <p>We build large-scale websites — with a proper setup. HRMS, server setup, backend and hosting — every single thing.</p>
                         <div class="sv-tags"><span>Websites</span><span>HRMS</span><span>Servers</span><span>Backend</span><span>Hosting</span></div>
                         <div class="sv-foot"><span class="sv-quote">◆ Custom quote</span><a class="btn-wa magnetic wa-link" data-cursor="Build" data-msg="Hey Influra Socialites! I want to discuss a website project (development, backend, server & hosting)." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-fill"></i> Discuss Your Website</a></div>
                     </div>
@@ -1230,12 +1243,12 @@
                     </div>
                 </div>
                 <div class="web-caps">
-                    <div class="cap glass spot reveal" data-search="website development design frontend"><div class="sv-ico"><i class="ri-layout-masonry-line"></i></div><div><h4>Website development</h4><p>Bade-level websites, proper setup ke saath.</p></div></div>
-                    <div class="cap glass spot reveal" data-search="backend api database"><div class="sv-ico"><i class="ri-server-line"></i></div><div><h4>Backend</h4><p>Website ka poora backend system.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="website development design frontend"><div class="sv-ico"><i class="ri-layout-masonry-line"></i></div><div><h4>Website development</h4><p>Large-scale websites, with a proper setup.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="backend api database"><div class="sv-ico"><i class="ri-server-line"></i></div><div><h4>Backend</h4><p>The complete backend system for your website.</p></div></div>
                     <div class="cap glass spot reveal" data-search="hrms hr management system"><div class="sv-ico"><i class="ri-team-line"></i></div><div><h4>HRMS</h4><p>HRMS (HR management system) setup.</p></div></div>
-                    <div class="cap glass spot reveal" data-search="server setup"><div class="sv-ico"><i class="ri-cpu-line"></i></div><div><h4>Server setup</h4><p>Server ka complete setup.</p></div></div>
-                    <div class="cap glass spot reveal" data-search="hosting deployment domain"><div class="sv-ico"><i class="ri-cloud-line"></i></div><div><h4>Hosting</h4><p>Website hosting aur live deployment.</p></div></div>
-                    <div class="cap glass spot reveal" data-search="end to end complete setup everything"><div class="sv-ico"><i class="ri-checkbox-multiple-line"></i></div><div><h4>Every single thing</h4><p>End-to-end — website se jude saare kaam ek jagah.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="server setup"><div class="sv-ico"><i class="ri-cpu-line"></i></div><div><h4>Server setup</h4><p>Complete server setup.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="hosting deployment domain"><div class="sv-ico"><i class="ri-cloud-line"></i></div><div><h4>Hosting</h4><p>Website hosting and live deployment.</p></div></div>
+                    <div class="cap glass spot reveal" data-search="end to end complete setup everything"><div class="sv-ico"><i class="ri-checkbox-multiple-line"></i></div><div><h4>Every single thing</h4><p>End-to-end — all website-related work in one place.</p></div></div>
                 </div>
             </section>
 
@@ -1243,7 +1256,7 @@
             <section class="zone" id="contact" data-theme="holo">
                 <div class="contact glass reveal">
                     <h2 class="split">Ready to <span class="serif holo-text">go viral?</span></h2>
-                    <p>Package choose karo ya custom plan banao — hum WhatsApp par available hain.</p>
+                    <p>Choose a package or build a custom plan — we're available on WhatsApp.</p>
                     <div class="who" style="justify-content:center; margin-bottom:24px;"><img src="cutout.png" alt="" loading="lazy"><span class="who-fb">US</span><div style="text-align:left"><b>Utkarsh Shukla</b><small>Social Media Strategist</small></div></div>
                     <a class="btn-acc wa-link" data-msg="Hey Influra Socialites! Let's connect." href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Let's Connect</a>
                     <div class="contact-meta">
@@ -1269,12 +1282,12 @@
 
     <script>
         // =================================================================
-        // CONFIG — sab data yahin se control hota hai
+        // CONFIG — all data is controlled from here
         // =================================================================
         const BRAND = 'Influra Socialites';
         const WA_NUMBER = '919764979543';
 
-        // Rate card + calculator. max = slider ki upper limit
+        // Rate card + calculator. max = slider's upper limit
         const SERVICES = [
             { key: 'followers', label: 'Followers', icon: 'ri-user-add-line',      color: '#a78bfa', rate: 35, unit: 1,    max: 5000,    basis: 'Per Follower • Active profile interaction on recent posts', unitText: 'per follower' },
             { key: 'shares',    label: 'Shares',    icon: 'ri-share-forward-line', color: '#38bdf8', rate: 60, unit: 100,  max: 20000,   basis: 'Per 100 Shares',   unitText: 'per 100 shares' },
@@ -1411,7 +1424,7 @@
         $('views-bars').innerHTML = PACKAGES.map(p => `
             <div><div class="bar-top"><span>${p.name}</span><em>${shortNum(p.q.views)}</em></div>
             <div class="bar-track"><div class="bar-fill" data-w="${p.q.views / maxViews * 100}"></div></div></div>`).join('');
-        $('best-value').innerHTML = `Best value: <strong>${best.name}</strong> — sirf ₹${perK(best).toFixed(1)} per 1K views.`;
+        $('best-value').innerHTML = `Best value: <strong>${best.name}</strong> — only ₹${perK(best).toFixed(1)} per 1K views.`;
 
         function countUp(el) {
             const k = KPIS[el.dataset.kpi], out = el.querySelector('.kpi-val'), t0 = performance.now();
@@ -1503,12 +1516,12 @@
 
         // explore: goal picker
         const GOAL_MAP = {
-            views:  { k: 'Instagram', h: 'Growth Packages se shuru karo', p: 'Reel views, likes, shares, reposts aur saves — teen ready packages, ₹5,000 se.', to: '#packages', toL: 'See packages', wa: 'Hey Influra Socialites! I want more reel views & likes. Which package suits me?' },
-            custom: { k: 'Instagram', h: 'Budget Console use karo', p: 'Har service ki exact quantity set karo — total live dikhega aur ek click me WhatsApp par chala jayega.', to: '#calculator', toL: 'Open console', wa: 'Hey Influra Socialites! I want a custom Instagram plan.' },
-            yt:     { k: 'YouTube', h: 'YouTube Monetization support', p: 'Channel growth aur monetization ke liye plan — price requirement ke hisaab se.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want help with YouTube monetization for my channel.' },
-            x:      { k: 'X / Twitter', h: 'Hashtag branding campaign', p: 'Hashtag campaigns se aapke brand ki X (Twitter) par branding — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want a Twitter / X hashtag branding campaign.' },
-            meme:   { k: 'Advertising', h: 'Meme page ads', p: 'Millions of followers aur subscribers wale meme pages par aapka advertisement — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want to advertise on your meme pages.' },
-            web:    { k: 'Web & Tech', h: 'Website, end-to-end', p: 'Website development, backend, HRMS, server setup aur hosting — every single thing.', to: '#web', toL: 'View web services', wa: 'Hey Influra Socialites! I want to discuss a website project.' }
+            views:  { k: 'Instagram', h: 'Start with Growth Packages', p: 'Reel views, likes, shares, reposts and saves — three ready packages, from ₹5,000.', to: '#packages', toL: 'See packages', wa: 'Hey Influra Socialites! I want more reel views & likes. Which package suits me?' },
+            custom: { k: 'Instagram', h: 'Use the Budget Console', p: 'Set the exact quantity for each service — the total shows live and goes to WhatsApp in one click.', to: '#calculator', toL: 'Open console', wa: 'Hey Influra Socialites! I want a custom Instagram plan.' },
+            yt:     { k: 'YouTube', h: 'YouTube Monetization support', p: 'A plan for channel growth and monetization — priced based on your requirements.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want help with YouTube monetization for my channel.' },
+            x:      { k: 'X / Twitter', h: 'Hashtag branding campaign', p: 'Branding for your brand on X (Twitter) through hashtag campaigns — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want a Twitter / X hashtag branding campaign.' },
+            meme:   { k: 'Advertising', h: 'Meme page ads', p: 'Your advertisement on meme pages with millions of followers and subscribers — custom quote.', to: '#services', toL: 'View service', wa: 'Hey Influra Socialites! I want to advertise on your meme pages.' },
+            web:    { k: 'Web & Tech', h: 'Website, end-to-end', p: 'Website development, backend, HRMS, server setup and hosting — every single thing.', to: '#web', toL: 'View web services', wa: 'Hey Influra Socialites! I want to discuss a website project.' }
         };
         document.querySelectorAll('.gopt').forEach(b => b.addEventListener('click', () => {
             document.querySelectorAll('.gopt').forEach(x => x.classList.toggle('on', x === b));
@@ -1586,7 +1599,7 @@
 
         // =================================================================
         // CALCULATOR (number + stepper + slider synced)
-        // Preset = package ka fixed price; kuch bhi edit karte hi custom mode.
+        // Preset = the package's fixed price; editing anything switches to custom mode.
         // =================================================================
         $('fields').innerHTML = SERVICES.map(s => `
             <div class="field">
@@ -1638,7 +1651,7 @@
                 lines.push(`• ${formatNum(activePkg.q.saves)} Saves: Included`);
             }
             $('calc-count').textContent = `${count} ${count === 1 ? 'ITEM' : 'ITEMS'}`;
-            $('breakdown').innerHTML = rows.length ? rows.join('') : `<li class="empty">Koi bhi quantity daalo ya slider ghumao (e.g. 5000 Views, 500 Likes) — budget yahan banega.</li>`;
+            $('breakdown').innerHTML = rows.length ? rows.join('') : `<li class="empty">Enter any quantity or move a slider (e.g. 5000 Views, 500 Likes) — your budget will be built here.</li>`;
             $('stackbar').innerHTML = parts.map(([c, col]) => `<span style="width:${c / total * 100}%;background:${col}"></span>`).join('');
 
             let msg;
@@ -1648,7 +1661,7 @@
                 $('calc-strike').hidden = save <= 0;
                 $('calc-strike').textContent = formatINR(total);
                 $('pkg-note').classList.add('show');
-                $('pkg-note').innerHTML = `📦 <strong>${activePkg.name}</strong> — package price applied.` + (save > 0 ? ` Rate card value ${formatINR(total)}, aap bachate ho <strong>${formatINR(save)}</strong>.` : '');
+                $('pkg-note').innerHTML = `📦 <strong>${activePkg.name}</strong> — package price applied.` + (save > 0 ? ` Rate card value ${formatINR(total)}, you save <strong>${formatINR(save)}</strong>.` : '');
                 msg = `Hey ${BRAND}! I want to book the "${activePkg.name}" package:\n${lines.join('\n')}\n*Package Price: ${formatINR(activePkg.price)}*`;
             } else {
                 $('calc-total').textContent = formatINR(total);
@@ -1793,6 +1806,27 @@
         document.querySelectorAll('a, button, input, .pkg').forEach(el => {
             el.addEventListener('mouseenter', () => cursor.classList.add('big'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+        });
+
+        // Instagram-style like burst on every click / tap
+        let likeCount = 0;
+        const HEART_SVG = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.4-9.4-8.9C1 8.3 2.9 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.7 0 5.6 3.8 4 7.1-2.2 4.5-9.4 8.9-9.4 8.9z"/></svg>';
+        addEventListener('pointerdown', e => {
+            if (e.button !== 0) return;
+            cursor.classList.remove('tap'); void cursor.offsetWidth; cursor.classList.add('tap');
+            if (reduceMotion) return;
+            likeCount++;
+            const fx = document.createElement('div');
+            fx.className = 'like-fx'; fx.setAttribute('aria-hidden', 'true');
+            fx.style.left = e.clientX + 'px'; fx.style.top = e.clientY + 'px';
+            let html = `<span class="like-big">${HEART_SVG}</span><span class="like-count">♥ ${likeCount.toLocaleString('en-IN')}</span>`;
+            for (let i = 0; i < 6; i++) {
+                const dx = (Math.random() - .5) * 110, hr = (Math.random() - .5) * 60, sc = .5 + Math.random() * .6;
+                html += `<span class="like-mini${i % 2 ? ' alt' : ''}" style="--dx:${dx.toFixed(0)}px; --hr:${hr.toFixed(0)}deg; --s:${sc.toFixed(2)}; animation-delay:${i * 70}ms">${HEART_SVG}</span>`;
+            }
+            fx.innerHTML = html;
+            document.body.appendChild(fx);
+            setTimeout(() => fx.remove(), 1800);
         });
 
         // =================================================================
@@ -2036,7 +2070,7 @@
             // cursor
             ccx += (cx - ccx) * .22; ccy += (cy - ccy) * .22;
             cursor.style.transform = `translate(${ccx}px, ${ccy}px)`;
-            curDia.style.transform = `rotate(${45 + sY * .1}deg)`;
+            // heart cursor stays upright (no scroll rotation)
 
             requestAnimationFrame(frame);
         }
